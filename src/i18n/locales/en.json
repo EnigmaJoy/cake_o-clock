@@ -1,4 +1,5 @@
 {
+  "app": { "name": "Cake o'clock" },
   "countdown": { "days": "days", "hours": "hours", "minutes": "minutes", "seconds": "seconds" },
   "facts": {
     "title": "Birthday Facts",
@@ -30,13 +31,42 @@
     "locked": "Locked until the big day",
     "hint": "Shake your phone to unwrap your gift!",
     "reveal": "Reveal",
-    "permission_denied": "Permission denied — use the Reveal button"
+    "permission_denied": "Permission denied — use the Reveal button",
+    "title": "Your gift",
+    "status_locked": "Locked",
+    "status_ready": "Ready",
+    "status_opened": "Opened",
+    "countdown_sub": "Opens when the countdown hits zero. No, you can't skip ahead.",
+    "mobile_hint": "Like you mean it. Hold on tight.",
+    "revealed_caption": "Unwrapped. Go eat something with frosting on it."
   },
   "form": {
     "name": "Their name", "date": "Date of birth", "message": "Your message",
     "photo": "Photo (optional)", "generate": "Make the link",
     "copy": "Copy link", "save": "Keep a copy on this device", "link_ready": "Link's ready. Act casual.",
-    "photo_error": "Photo too large (max 2MB)", "copied": "Copied!"
+    "photo_error": "Photo too large (max 2MB)", "copied": "Copied!",
+    "step1": "Step 1 of 2",
+    "heading": "Who's getting older?",
+    "sub": "Fill this in, get a link, look thoughtful. No account, no server, no excuses.",
+    "name_placeholder": "e.g. Marta",
+    "msg_hint": "hidden until they shake it loose",
+    "photo_add_title": "Add a photo",
+    "photo_add_sub": "We squash it to 400px so the link stays (mostly) sane.",
+    "photo_squashed": "Photo squashed",
+    "photo_kb": "{kb} KB after compression",
+    "photo_remove": "Remove",
+    "step2": "Step 2 of 2",
+    "link_sub": "Send it to {name} however you like. Everything, photo included, lives inside the link, so it works on any device.",
+    "chars": "characters",
+    "no_server": "no server involved",
+    "save_sub": "Saved in this browser only, for when the chat gets buried.",
+    "edit": "Edit details"
+  },
+  "view": {
+    "coming_in": "Something's coming in",
+    "its_today": "It's today",
+    "happy_birthday": "Happy birthday, {name}!",
+    "age_sub": "{age} looks good on you. Allegedly."
   },
   "saved": { "title": "Saved on this device", "empty": "No saved birthdays yet", "delete": "Remove", "open": "Open" },
   "errors": { "invalid_token": "Invalid link — please check the URL" }

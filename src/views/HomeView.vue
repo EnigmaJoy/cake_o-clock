@@ -93,7 +93,7 @@ const linkShort = computed(() => {
 <template>
   <div class="home-page">
     <header class="home-header">
-      <span class="home-brand">Cake o'clock</span>
+      <span class="home-brand">{{ t('app.name') }}</span>
       <LanguageSwitcher />
     </header>
 
@@ -101,9 +101,9 @@ const linkShort = computed(() => {
     <div v-if="!generatedLink" class="home-create">
       <div class="create-form">
         <div class="form-heading">
-          <span class="tag tag-accent-2">Step 1 of 2</span>
-          <h1 class="form-h1">Who's getting older?</h1>
-          <p class="form-sub">Fill this in, get a link, look thoughtful. No account, no server, no excuses.</p>
+          <span class="tag tag-accent-2">{{ t('form.step1') }}</span>
+          <h1 class="form-h1">{{ t('form.heading') }}</h1>
+          <p class="form-sub">{{ t('form.sub') }}</p>
         </div>
 
         <form class="form-fields" @submit.prevent="generate">
@@ -114,7 +114,7 @@ const linkShort = computed(() => {
               v-model="name"
               type="text"
               class="input"
-              placeholder="e.g. Marta"
+              :placeholder="t('form.name_placeholder')"
               style="min-height:48px;font-size:16px"
               required
             />
@@ -142,7 +142,7 @@ const linkShort = computed(() => {
               style="min-height:128px;border-radius:28px;padding:14px 18px;font-size:16px;line-height:1.5"
               required
             />
-            <div class="msg-counter">{{ msgCount }}/500 · hidden until they shake it loose</div>
+            <div class="msg-counter">{{ msgCount }}/500 · {{ t('form.msg_hint') }}</div>
           </div>
 
           <div class="field">
@@ -161,8 +161,8 @@ const linkShort = computed(() => {
                   </svg>
                 </span>
                 <span class="photo-dropzone-text">
-                  <span class="photo-dropzone-title">Add a photo</span>
-                  <span class="photo-dropzone-sub">We squash it to 400px so the link stays (mostly) sane.</span>
+                  <span class="photo-dropzone-title">{{ t('form.photo_add_title') }}</span>
+                  <span class="photo-dropzone-sub">{{ t('form.photo_add_sub') }}</span>
                 </span>
                 <input type="file" accept="image/*" @change="onPhotoChange" style="display:none" />
               </label>
@@ -172,10 +172,10 @@ const linkShort = computed(() => {
                   :style="{ backgroundImage: `url(${photoPreview})` }"
                 />
                 <span class="photo-preview-info">
-                  <span class="photo-preview-title">Photo squashed</span>
-                  <span class="photo-preview-sub">{{ photoKB ? `${photoKB} KB after compression` : 'Preview' }}</span>
+                  <span class="photo-preview-title">{{ t('form.photo_squashed') }}</span>
+                  <span class="photo-preview-sub">{{ photoKB ? t('form.photo_kb', { kb: photoKB }) : '…' }}</span>
                 </span>
-                <button type="button" class="btn btn-ghost" @click="removePhoto" style="font-size:14px;min-height:44px;padding:0 12px">Remove</button>
+                <button type="button" class="btn btn-ghost" @click="removePhoto" style="font-size:14px;min-height:44px;padding:0 12px">{{ t('form.photo_remove') }}</button>
               </div>
               <span v-if="photoError" class="photo-error">{{ photoError }}</span>
             </div>
@@ -197,9 +197,9 @@ const linkShort = computed(() => {
     <!-- Link generated -->
     <div v-else class="home-link">
       <div class="link-heading">
-        <span class="tag tag-accent-2">Step 2 of 2</span>
+        <span class="tag tag-accent-2">{{ t('form.step2') }}</span>
         <h1 class="form-h1">{{ t('form.link_ready') }}</h1>
-        <p class="form-sub">Send it to {{ nameOr }} however you like. Everything, photo included, lives inside the link, so it works on any device.</p>
+        <p class="form-sub">{{ t('form.link_sub', { name: nameOr }) }}</p>
       </div>
 
       <div class="link-panel">
@@ -223,8 +223,8 @@ const linkShort = computed(() => {
           </button>
         </div>
         <div class="link-tags">
-          <span class="tag tag-neutral">{{ tokenChars }} characters</span>
-          <span class="tag tag-accent-2">no server involved</span>
+          <span class="tag tag-neutral">{{ tokenChars }} {{ t('form.chars') }}</span>
+          <span class="tag tag-accent-2">{{ t('form.no_server') }}</span>
         </div>
       </div>
 
@@ -238,13 +238,13 @@ const linkShort = computed(() => {
         </span>
         <span class="save-toggle-text">
           <span class="save-toggle-title">{{ t('form.save') }}</span>
-          <span class="save-toggle-sub">Saved in this browser only, for when the chat gets buried.</span>
+          <span class="save-toggle-sub">{{ t('form.save_sub') }}</span>
         </span>
       </label>
 
       <div class="link-actions">
         <button class="btn btn-secondary" @click="generatedLink = ''" style="min-height:48px;padding:0 20px;font-size:15px">
-          Edit details
+          {{ t('form.edit') }}
         </button>
       </div>
     </div>

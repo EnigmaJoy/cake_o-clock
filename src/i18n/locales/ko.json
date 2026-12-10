@@ -1,4 +1,5 @@
 {
+  "app": { "name": "Cake o'clock" },
   "countdown": { "days": "일", "hours": "시간", "minutes": "분", "seconds": "초" },
   "facts": { "title": "생일 정보", "zodiac": "별자리", "chinese_zodiac": "띠", "birthstone": "탄생석", "season": "계절", "days_alive": "살아온 날수", "birth_weekday": "태어난 요일" },
   "signs": { "aries": "양자리", "taurus": "황소자리", "gemini": "쌍둥이자리", "cancer": "게자리", "leo": "사자자리", "virgo": "처녀자리", "libra": "천칭자리", "scorpio": "전갈자리", "sagittarius": "사수자리", "capricorn": "염소자리", "aquarius": "물병자리", "pisces": "물고기자리" },
@@ -6,8 +7,44 @@
   "stones": { "garnet": "가넷", "amethyst": "자수정", "aquamarine": "아쿠아마린", "diamond": "다이아몬드", "emerald": "에메랄드", "pearl": "진주", "ruby": "루비", "peridot": "페리도트", "sapphire": "사파이어", "opal": "오팔", "topaz": "토파즈", "turquoise": "터키석" },
   "seasons": { "spring": "봄", "summer": "여름", "autumn": "가을", "winter": "겨울" },
   "weekdays": { "monday": "월요일", "tuesday": "화요일", "wednesday": "수요일", "thursday": "목요일", "friday": "금요일", "saturday": "토요일", "sunday": "일요일" },
-  "scratch": { "locked": "카운트다운이 끝나면 이용 가능합니다", "hint": "폰을 흔들어 선물을 확인하세요!", "reveal": "공개", "permission_denied": "권한이 거부되었습니다 — 공개 버튼을 사용하세요" },
-  "form": { "name": "이름", "date": "생년월일", "message": "메시지", "photo": "사진 (선택)", "generate": "링크 생성", "copy": "링크 복사", "save": "저장", "link_ready": "공유 링크가 준비되었습니다!", "photo_error": "사진이 너무 큽니다 (최대 2MB)", "copied": "복사됨!" },
+  "scratch": {
+    "locked": "카운트다운이 끝나면 이용 가능합니다",
+    "hint": "폰을 흔들어 선물을 확인하세요!",
+    "reveal": "공개",
+    "permission_denied": "권한이 거부되었습니다 — 공개 버튼을 사용하세요",
+    "title": "당신의 선물",
+    "status_locked": "잠김",
+    "status_ready": "준비됨",
+    "status_opened": "열림",
+    "countdown_sub": "카운트다운이 0이 되면 열립니다. 건너뛸 수는 없어요.",
+    "mobile_hint": "진심으로 흔드세요. 꽉 잡고요.",
+    "revealed_caption": "열었어요! 아이싱 올린 걸 먹으러 가세요."
+  },
+  "form": {
+    "name": "이름", "date": "생년월일", "message": "메시지", "photo": "사진 (선택)", "generate": "링크 생성", "copy": "링크 복사", "save": "저장", "link_ready": "공유 링크가 준비되었습니다!", "photo_error": "사진이 너무 큽니다 (최대 2MB)", "copied": "복사됨!",
+    "step1": "1단계 / 2단계",
+    "heading": "누가 나이를 먹나요?",
+    "sub": "입력하고 링크를 만들어 성의를 보이세요. 계정도, 서버도, 변명도 필요 없어요.",
+    "name_placeholder": "예: Marta",
+    "msg_hint": "흔들어야 볼 수 있어요",
+    "photo_add_title": "사진 추가",
+    "photo_add_sub": "400px로 압축해서 링크를 (그나마) 합리적인 길이로 유지해요.",
+    "photo_squashed": "사진 압축 완료",
+    "photo_kb": "압축 후 {kb} KB",
+    "photo_remove": "제거",
+    "step2": "2단계 / 2단계",
+    "link_sub": "원하는 방법으로 {name}에게 보내세요. 사진을 포함한 모든 것이 링크 안에 있어서 어떤 기기에서도 열려요.",
+    "chars": "글자",
+    "no_server": "서버 없음",
+    "save_sub": "이 브라우저에만 저장됩니다. 채팅이 묻혔을 때를 대비해서요.",
+    "edit": "세부정보 수정"
+  },
+  "view": {
+    "coming_in": "남은 시간",
+    "its_today": "오늘이에요",
+    "happy_birthday": "{name}, 생일 축하해요!",
+    "age_sub": "{age}살이 잘 어울려요. 그렇다고들 해요."
+  },
   "saved": { "title": "저장된 생일", "empty": "저장된 생일이 없습니다", "delete": "삭제", "open": "열기" },
   "errors": { "invalid_token": "유효하지 않은 링크 — URL을 확인하세요" }
 }

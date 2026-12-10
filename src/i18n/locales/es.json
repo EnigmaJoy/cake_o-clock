@@ -1,4 +1,5 @@
 {
+  "app": { "name": "Cake o'clock" },
   "countdown": { "days": "Dias", "hours": "Horas", "minutes": "Minutos", "seconds": "Segundos" },
   "facts": { "title": "Datos del cumpleanos", "zodiac": "Signo del zodiaco", "chinese_zodiac": "Zodiaco chino", "birthstone": "Piedra natal", "season": "Estacion", "days_alive": "Dias vividos", "birth_weekday": "Nacido/a un" },
   "signs": { "aries": "Aries", "taurus": "Tauro", "gemini": "Geminis", "cancer": "Cancer", "leo": "Leo", "virgo": "Virgo", "libra": "Libra", "scorpio": "Escorpio", "sagittarius": "Sagitario", "capricorn": "Capricornio", "aquarius": "Acuario", "pisces": "Piscis" },
@@ -6,8 +7,44 @@
   "stones": { "garnet": "Granate", "amethyst": "Amatista", "aquamarine": "Aguamarina", "diamond": "Diamante", "emerald": "Esmeralda", "pearl": "Perla", "ruby": "Rubi", "peridot": "Peridoto", "sapphire": "Zafiro", "opal": "Opalo", "topaz": "Topacio", "turquoise": "Turquesa" },
   "seasons": { "spring": "Primavera", "summer": "Verano", "autumn": "Otono", "winter": "Invierno" },
   "weekdays": { "monday": "Lunes", "tuesday": "Martes", "wednesday": "Miercoles", "thursday": "Jueves", "friday": "Viernes", "saturday": "Sabado", "sunday": "Domingo" },
-  "scratch": { "locked": "Disponible cuando termine la cuenta atras", "hint": "Agita el telefono para revelar tu regalo!", "reveal": "Revelar", "permission_denied": "Permiso denegado — usa el boton Revelar" },
-  "form": { "name": "Nombre", "date": "Fecha de nacimiento", "message": "Mensaje", "photo": "Foto (opcional)", "generate": "Generar enlace", "copy": "Copiar enlace", "save": "Guardar", "link_ready": "Tu enlace para compartir esta listo!", "photo_error": "Foto demasiado grande (max 2MB)", "copied": "Copiado!" },
+  "scratch": {
+    "locked": "Disponible cuando termine la cuenta atras",
+    "hint": "Agita el telefono para revelar tu regalo!",
+    "reveal": "Revelar",
+    "permission_denied": "Permiso denegado — usa el boton Revelar",
+    "title": "Tu regalo",
+    "status_locked": "Bloqueado",
+    "status_ready": "Listo",
+    "status_opened": "Abierto",
+    "countdown_sub": "Se abre cuando la cuenta atrás llega a cero. No, no puedes saltarte eso.",
+    "mobile_hint": "Con ganas. Agárrate bien.",
+    "revealed_caption": "Abierto. Ve a comer algo con glaseado."
+  },
+  "form": {
+    "name": "Nombre", "date": "Fecha de nacimiento", "message": "Mensaje", "photo": "Foto (opcional)", "generate": "Generar enlace", "copy": "Copiar enlace", "save": "Guardar", "link_ready": "Tu enlace para compartir esta listo!", "photo_error": "Foto demasiado grande (max 2MB)", "copied": "Copiado!",
+    "step1": "Paso 1 de 2",
+    "heading": "¿Quién cumple años?",
+    "sub": "Rellénalo, obtén un enlace, parece que te importa. Sin cuenta, sin servidor, sin excusas.",
+    "name_placeholder": "p. ej. Marta",
+    "msg_hint": "oculto hasta que lo agiten",
+    "photo_add_title": "Añadir una foto",
+    "photo_add_sub": "La reducimos a 400px para que el enlace sea (más o menos) sensato.",
+    "photo_squashed": "Foto comprimida",
+    "photo_kb": "{kb} KB tras la compresión",
+    "photo_remove": "Eliminar",
+    "step2": "Paso 2 de 2",
+    "link_sub": "Envíaselo a {name} como quieras. Todo, foto incluida, vive dentro del enlace y funciona en cualquier dispositivo.",
+    "chars": "caracteres",
+    "no_server": "sin servidor implicado",
+    "save_sub": "Guardado solo en este navegador, por si el chat se pierde.",
+    "edit": "Editar detalles"
+  },
+  "view": {
+    "coming_in": "Algo se acerca en",
+    "its_today": "Es hoy",
+    "happy_birthday": "¡Feliz cumpleaños, {name}!",
+    "age_sub": "{age} te sientan bien. Dicen."
+  },
   "saved": { "title": "Cumpleanos guardados", "empty": "No hay cumpleanos guardados", "delete": "Eliminar", "open": "Abrir" },
   "errors": { "invalid_token": "Enlace no valido — comprueba la URL" }
 }

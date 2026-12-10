@@ -92,7 +92,7 @@ onUnmounted(() => {
 <template>
   <div data-testid="scratch-card" class="scratch-card">
     <div class="scratch-card__header">
-      <h3>Your gift</h3>
+      <h3>{{ t('scratch.title') }}</h3>
       <span
         class="tag"
         :class="{
@@ -100,7 +100,7 @@ onUnmounted(() => {
           'tag-accent': unlocked && !revealed,
           'tag-accent-2': revealed
         }"
-      >{{ !unlocked ? 'Locked' : revealed ? 'Opened' : 'Ready' }}</span>
+      >{{ !unlocked ? t('scratch.status_locked') : revealed ? t('scratch.status_opened') : t('scratch.status_ready') }}</span>
     </div>
 
     <div
@@ -134,7 +134,7 @@ onUnmounted(() => {
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
           <span class="scratch-card__bubble-title">{{ t('scratch.locked') }}</span>
-          <span class="scratch-card__bubble-sub">Opens when the countdown hits zero. No, you can't skip ahead.</span>
+          <span class="scratch-card__bubble-sub">{{ t('scratch.countdown_sub') }}</span>
         </div>
       </div>
 
@@ -147,7 +147,7 @@ onUnmounted(() => {
           </svg>
           <span class="scratch-card__bubble-title">{{ t('scratch.hint') }}</span>
           <p v-if="permissionDenied" class="scratch-card__bubble-sub">{{ t('scratch.permission_denied') }}</p>
-          <p v-else class="scratch-card__bubble-sub">Like you mean it. Hold on tight.</p>
+          <p v-else class="scratch-card__bubble-sub">{{ t('scratch.mobile_hint') }}</p>
           <button data-testid="btn-reveal" class="btn btn-primary" @click="reveal" style="min-height:46px;padding:0 26px;font-size:16px;margin-top:4px">
             {{ t('scratch.reveal') }}
           </button>
@@ -155,7 +155,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <p v-if="revealed" class="scratch-card__caption">Unwrapped. Go eat something with frosting on it.</p>
+    <p v-if="revealed" class="scratch-card__caption">{{ t('scratch.revealed_caption') }}</p>
   </div>
 </template>
 

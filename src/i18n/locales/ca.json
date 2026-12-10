@@ -1,4 +1,5 @@
 {
+  "app": { "name": "Cake o'clock" },
   "countdown": { "days": "Dies", "hours": "Hores", "minutes": "Minuts", "seconds": "Segons" },
   "facts": { "title": "Fets de l'aniversari", "zodiac": "Signe del zodiac", "chinese_zodiac": "Zodiac xines", "birthstone": "Pedra natal", "season": "Estacio", "days_alive": "Dies viscuts", "birth_weekday": "Nascut/da un" },
   "signs": { "aries": "Aries", "taurus": "Taure", "gemini": "Bessons", "cancer": "Cranc", "leo": "Lleo", "virgo": "Verge", "libra": "Balanca", "scorpio": "Escorpio", "sagittarius": "Sagitari", "capricorn": "Capricorn", "aquarius": "Aquari", "pisces": "Peixos" },
@@ -6,8 +7,44 @@
   "stones": { "garnet": "Granat", "amethyst": "Ametista", "aquamarine": "Aiguamarina", "diamond": "Diamant", "emerald": "Maragda", "pearl": "Perla", "ruby": "Robi", "peridot": "Peridot", "sapphire": "Safir", "opal": "Opal", "topaz": "Topazi", "turquoise": "Turquesa" },
   "seasons": { "spring": "Primavera", "summer": "Estiu", "autumn": "Tardor", "winter": "Hivern" },
   "weekdays": { "monday": "Dilluns", "tuesday": "Dimarts", "wednesday": "Dimecres", "thursday": "Dijous", "friday": "Divendres", "saturday": "Dissabte", "sunday": "Diumenge" },
-  "scratch": { "locked": "Disponible quan acabi el compte enrere", "hint": "Agita el telefon per descobrir el teu regal!", "reveal": "Revelar", "permission_denied": "Perms denegat — usa el boto Revelar" },
-  "form": { "name": "Nom", "date": "Data de naixement", "message": "Missatge", "photo": "Foto (opcional)", "generate": "Generar enllaç", "copy": "Copiar enllaç", "save": "Desar", "link_ready": "El teu enllaç per compartir esta llest!", "photo_error": "Foto massa gran (max 2MB)", "copied": "Copiat!" },
+  "scratch": {
+    "locked": "Disponible quan acabi el compte enrere",
+    "hint": "Agita el telefon per descobrir el teu regal!",
+    "reveal": "Revelar",
+    "permission_denied": "Perms denegat — usa el boto Revelar",
+    "title": "El teu regal",
+    "status_locked": "Bloquejat",
+    "status_ready": "Preparat",
+    "status_opened": "Obert",
+    "countdown_sub": "S'obre quan el compte enrere arriba a zero. No, no pots saltar-te'l.",
+    "mobile_hint": "De debò. Aguanta fort.",
+    "revealed_caption": "Obert. Ves a menjar alguna cosa amb glacejat."
+  },
+  "form": {
+    "name": "Nom", "date": "Data de naixement", "message": "Missatge", "photo": "Foto (opcional)", "generate": "Generar enllaç", "copy": "Copiar enllaç", "save": "Desar", "link_ready": "El teu enllaç per compartir esta llest!", "photo_error": "Foto massa gran (max 2MB)", "copied": "Copiat!",
+    "step1": "Pas 1 de 2",
+    "heading": "Qui envelleix?",
+    "sub": "Omple-ho, obtén un enllaç, sembleu atent. Sense compte, sense servidor, sense excuses.",
+    "name_placeholder": "p. ex. Marta",
+    "msg_hint": "amagat fins que ho sacsegen",
+    "photo_add_title": "Afegeix una foto",
+    "photo_add_sub": "La reduïm a 400px perquè l'enllaç sigui (més o menys) raonable.",
+    "photo_squashed": "Foto comprimida",
+    "photo_kb": "{kb} KB després de la compressió",
+    "photo_remove": "Eliminar",
+    "step2": "Pas 2 de 2",
+    "link_sub": "Envia'l a {name} com vulguis. Tot, foto inclosa, viu dins l'enllaç i funciona a qualsevol dispositiu.",
+    "chars": "caràcters",
+    "no_server": "sense servidor implicat",
+    "save_sub": "Desat només en aquest navegador, per si el xat es perd.",
+    "edit": "Edita els detalls"
+  },
+  "view": {
+    "coming_in": "Alguna cosa s'acosta en",
+    "its_today": "És avui",
+    "happy_birthday": "Feliç aniversari, {name}!",
+    "age_sub": "{age} et queden bé. Diuen."
+  },
   "saved": { "title": "Aniversaris desats", "empty": "No hi ha aniversaris desats", "delete": "Eliminar", "open": "Obrir" },
   "errors": { "invalid_token": "Enllac no valid — comprova l'URL" }
 }

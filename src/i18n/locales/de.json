@@ -1,4 +1,5 @@
 {
+  "app": { "name": "Cake o'clock" },
   "countdown": { "days": "Tage", "hours": "Stunden", "minutes": "Minuten", "seconds": "Sekunden" },
   "facts": { "title": "Geburtstagsfakten", "zodiac": "Sternzeichen", "chinese_zodiac": "Chinesisches Tierzeichen", "birthstone": "Geburtsstein", "season": "Jahreszeit", "days_alive": "Gelebte Tage", "birth_weekday": "Geboren an einem" },
   "signs": { "aries": "Widder", "taurus": "Stier", "gemini": "Zwillinge", "cancer": "Krebs", "leo": "Lowe", "virgo": "Jungfrau", "libra": "Waage", "scorpio": "Skorpion", "sagittarius": "Schutze", "capricorn": "Steinbock", "aquarius": "Wassermann", "pisces": "Fische" },
@@ -6,8 +7,44 @@
   "stones": { "garnet": "Granat", "amethyst": "Amethyst", "aquamarine": "Aquamarin", "diamond": "Diamant", "emerald": "Smaragd", "pearl": "Perle", "ruby": "Rubin", "peridot": "Peridot", "sapphire": "Saphir", "opal": "Opal", "topaz": "Topas", "turquoise": "Turkis" },
   "seasons": { "spring": "Fruhling", "summer": "Sommer", "autumn": "Herbst", "winter": "Winter" },
   "weekdays": { "monday": "Montag", "tuesday": "Dienstag", "wednesday": "Mittwoch", "thursday": "Donnerstag", "friday": "Freitag", "saturday": "Samstag", "sunday": "Sonntag" },
-  "scratch": { "locked": "Verfugbar wenn der Countdown endet", "hint": "Schuttele dein Telefon um dein Geschenk zu enthullen!", "reveal": "Enthullen", "permission_denied": "Berechtigung verweigert — nutze den Enthullen-Button" },
-  "form": { "name": "Name", "date": "Geburtsdatum", "message": "Nachricht", "photo": "Foto (optional)", "generate": "Link erstellen", "copy": "Link kopieren", "save": "Speichern", "link_ready": "Dein teilbarer Link ist bereit!", "photo_error": "Foto zu gros (max 2 MB)", "copied": "Kopiert!" },
+  "scratch": {
+    "locked": "Verfugbar wenn der Countdown endet",
+    "hint": "Schuttele dein Telefon um dein Geschenk zu enthullen!",
+    "reveal": "Enthullen",
+    "permission_denied": "Berechtigung verweigert — nutze den Enthullen-Button",
+    "title": "Dein Geschenk",
+    "status_locked": "Gesperrt",
+    "status_ready": "Bereit",
+    "status_opened": "Geöffnet",
+    "countdown_sub": "Öffnet sich wenn der Countdown null erreicht. Nein, du kannst nicht vorspulen.",
+    "mobile_hint": "Mit Schwung. Halt dich fest.",
+    "revealed_caption": "Geöffnet. Iss jetzt was mit Zuckerguss."
+  },
+  "form": {
+    "name": "Name", "date": "Geburtsdatum", "message": "Nachricht", "photo": "Foto (optional)", "generate": "Link erstellen", "copy": "Link kopieren", "save": "Speichern", "link_ready": "Dein teilbarer Link ist bereit!", "photo_error": "Foto zu gros (max 2 MB)", "copied": "Kopiert!",
+    "step1": "Schritt 1 von 2",
+    "heading": "Wer wird älter?",
+    "sub": "Ausfüllen, Link holen, nett wirken. Kein Konto, kein Server, keine Ausreden.",
+    "name_placeholder": "z.B. Marta",
+    "msg_hint": "versteckt bis sie es schütteln",
+    "photo_add_title": "Foto hinzufügen",
+    "photo_add_sub": "Wir verkleinern es auf 400px, damit der Link (halbwegs) vernünftig bleibt.",
+    "photo_squashed": "Foto komprimiert",
+    "photo_kb": "{kb} KB nach Komprimierung",
+    "photo_remove": "Entfernen",
+    "step2": "Schritt 2 von 2",
+    "link_sub": "Schick ihn {name} wie du möchtest. Alles, auch das Foto, steckt im Link und funktioniert auf jedem Gerät.",
+    "chars": "Zeichen",
+    "no_server": "kein Server involviert",
+    "save_sub": "Nur in diesem Browser gespeichert, falls der Chat mal begraben wird.",
+    "edit": "Details bearbeiten"
+  },
+  "view": {
+    "coming_in": "Es ist bald soweit",
+    "its_today": "Es ist heute",
+    "happy_birthday": "Alles Gute zum Geburtstag, {name}!",
+    "age_sub": "{age} steht dir gut. Angeblich."
+  },
   "saved": { "title": "Gespeicherte Geburtstage", "empty": "Keine gespeicherten Geburtstage", "delete": "Loschen", "open": "Offnen" },
   "errors": { "invalid_token": "Ungultiger Link — bitte URL prufen" }
 }

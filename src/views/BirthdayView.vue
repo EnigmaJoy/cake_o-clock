@@ -49,7 +49,7 @@ function onCountdownOver() {
 <template>
   <div class="birthday-page">
     <header class="birthday-header">
-      <span class="birthday-brand">Cake o'clock</span>
+      <span class="birthday-brand">{{ t('app.name') }}</span>
       <LanguageSwitcher />
     </header>
 
@@ -66,12 +66,12 @@ function onCountdownOver() {
         <div class="area-count">
           <div v-if="!scratchUnlocked" class="count-heading">
             <span class="tag tag-accent">For {{ payload.name }}</span>
-            <h1 class="count-h1">Something's coming in</h1>
+            <h1 class="count-h1">{{ t('view.coming_in') }}</h1>
           </div>
           <div v-else class="count-heading">
-            <span class="tag tag-accent-2">It's today</span>
-            <h1 class="count-h1 count-h1--birthday">Happy birthday, {{ payload.name }}!</h1>
-            <p class="count-sub">{{ age }} looks good on you. Allegedly.</p>
+            <span class="tag tag-accent-2">{{ t('view.its_today') }}</span>
+            <h1 class="count-h1 count-h1--birthday">{{ t('view.happy_birthday', { name: payload.name }) }}</h1>
+            <p class="count-sub">{{ t('view.age_sub', { age: age }) }}</p>
           </div>
 
           <CountdownTimer
