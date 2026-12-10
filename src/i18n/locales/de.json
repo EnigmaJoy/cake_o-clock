@@ -37,7 +37,8 @@
     "chars": "Zeichen",
     "no_server": "kein Server involviert",
     "save_sub": "Nur in diesem Browser gespeichert, falls der Chat mal begraben wird.",
-    "edit": "Details bearbeiten"
+    "edit": "Details bearbeiten",
+    "time_hint": "Uhrzeit hinzufügen, falls bekannt"
   },
   "view": {
     "coming_in": "Es ist bald soweit",

@@ -12,6 +12,7 @@ const store = useBirthdayStore()
 
 const name = ref('')
 const birthdate = ref('')
+const birthtime = ref('')
 const message = ref('')
 const photoFile = ref<File | null>(null)
 const photoPreview = ref<string | null>(null)
@@ -58,6 +59,7 @@ async function generate() {
     name: name.value.trim(),
     birthdate: birthdate.value,
     message: message.value.trim(),
+    ...(birthtime.value ? { time: birthtime.value } : {}),
     ...(photo ? { photo } : {}),
   }
   const token = encode(payload)
@@ -122,14 +124,24 @@ const linkShort = computed(() => {
 
           <div class="field">
             <label>{{ t('form.date') }}</label>
-            <input
-              data-testid="input-date"
-              v-model="birthdate"
-              type="date"
-              class="input"
-              style="min-height:48px;font-size:16px"
-              required
-            />
+            <div class="date-time-row">
+              <input
+                data-testid="input-date"
+                v-model="birthdate"
+                type="date"
+                class="input"
+                style="min-height:48px;font-size:16px"
+                required
+              />
+              <input
+                data-testid="input-time"
+                v-model="birthtime"
+                type="time"
+                class="input input--time"
+                style="min-height:48px;font-size:16px"
+              />
+            </div>
+            <span class="field-hint">{{ t('form.time_hint') }}</span>
           </div>
 
           <div class="field">
@@ -362,4 +374,13 @@ const linkShort = computed(() => {
 .save-toggle-title { font-weight: 600; font-size: 15px; }
 .save-toggle-sub { font-size: 13px; color: var(--color-neutral-700); }
 .link-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.date-time-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.date-time-row .input { flex: 1 1 140px; }
+.input--time { max-width: 140px; }
+.field-hint { font-size: 12px; color: var(--color-neutral-700); padding-left: 18px; }
 </style>

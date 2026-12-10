@@ -37,7 +37,8 @@
     "chars": "caratteri",
     "no_server": "nessun server coinvolto",
     "save_sub": "Salvato solo in questo browser, per quando la chat si perde.",
-    "edit": "Modifica i dettagli"
+    "edit": "Modifica i dettagli",
+    "time_hint": "Aggiungi l'ora se la conosci"
   },
   "view": {
     "coming_in": "Qualcosa sta arrivando tra",

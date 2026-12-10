@@ -60,7 +60,8 @@
     "chars": "characters",
     "no_server": "no server involved",
     "save_sub": "Saved in this browser only, for when the chat gets buried.",
-    "edit": "Edit details"
+    "edit": "Edit details",
+    "time_hint": "Add a time if you know the exact hour"
   },
   "view": {
     "coming_in": "Something's coming in",
