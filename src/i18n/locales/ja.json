@@ -1,0 +1,13 @@
+{
+  "countdown": { "days": "日", "hours": "時間", "minutes": "分", "seconds": "秒" },
+  "facts": { "title": "誕生日の豆知識", "zodiac": "星座", "chinese_zodiac": "干支", "birthstone": "誕生石", "season": "季節", "days_alive": "生きた日数", "birth_weekday": "生まれた曜日" },
+  "signs": { "aries": "牡羊座", "taurus": "牡牛座", "gemini": "双子座", "cancer": "蟹座", "leo": "獅子座", "virgo": "乙女座", "libra": "天秤座", "scorpio": "蠍座", "sagittarius": "射手座", "capricorn": "山羊座", "aquarius": "水瓶座", "pisces": "魚座" },
+  "animals": { "rat": "ネズミ", "ox": "牛", "tiger": "虎", "rabbit": "兎", "dragon": "龍", "snake": "蛇", "horse": "馬", "goat": "羊", "monkey": "猿", "rooster": "鶏", "dog": "犬", "pig": "猪" },
+  "stones": { "garnet": "ガーネット", "amethyst": "アメジスト", "aquamarine": "アクアマリン", "diamond": "ダイヤモンド", "emerald": "エメラルド", "pearl": "パール", "ruby": "ルビー", "peridot": "ペリドット", "sapphire": "サファイア", "opal": "オパール", "topaz": "トパーズ", "turquoise": "ターコイズ" },
+  "seasons": { "spring": "春", "summer": "夏", "autumn": "秋", "winter": "冬" },
+  "weekdays": { "monday": "月曜日", "tuesday": "火曜日", "wednesday": "水曜日", "thursday": "木曜日", "friday": "金曜日", "saturday": "土曜日", "sunday": "日曜日" },
+  "scratch": { "locked": "カウントダウンが終わったら使えます", "hint": "スマホを振ってプレゼントを見つけよう！", "reveal": "公開", "permission_denied": "許可が拒否されました — 公開ボタンを使ってください" },
+  "form": { "name": "名前", "date": "生年月日", "message": "メッセージ", "photo": "写真（任意）", "generate": "リンクを生成", "copy": "リンクをコピー", "save": "保存", "link_ready": "共有リンクの準備ができました！", "photo_error": "写真が大きすぎます（最大 2MB）", "copied": "コピーしました！" },
+  "saved": { "title": "保存した誕生日", "empty": "まだ保存された誕生日はありません", "delete": "削除", "open": "開く" },
+  "errors": { "invalid_token": "無効なリンク — URLを確認してください" }
+}

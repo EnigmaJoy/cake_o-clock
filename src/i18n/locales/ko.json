@@ -1,0 +1,13 @@
+{
+  "countdown": { "days": "일", "hours": "시간", "minutes": "분", "seconds": "초" },
+  "facts": { "title": "생일 정보", "zodiac": "별자리", "chinese_zodiac": "띠", "birthstone": "탄생석", "season": "계절", "days_alive": "살아온 날수", "birth_weekday": "태어난 요일" },
+  "signs": { "aries": "양자리", "taurus": "황소자리", "gemini": "쌍둥이자리", "cancer": "게자리", "leo": "사자자리", "virgo": "처녀자리", "libra": "천칭자리", "scorpio": "전갈자리", "sagittarius": "사수자리", "capricorn": "염소자리", "aquarius": "물병자리", "pisces": "물고기자리" },
+  "animals": { "rat": "쥐", "ox": "소", "tiger": "호랑이", "rabbit": "토끼", "dragon": "용", "snake": "뱀", "horse": "말", "goat": "양", "monkey": "원숭이", "rooster": "닭", "dog": "개", "pig": "돼지" },
+  "stones": { "garnet": "가넷", "amethyst": "자수정", "aquamarine": "아쿠아마린", "diamond": "다이아몬드", "emerald": "에메랄드", "pearl": "진주", "ruby": "루비", "peridot": "페리도트", "sapphire": "사파이어", "opal": "오팔", "topaz": "토파즈", "turquoise": "터키석" },
+  "seasons": { "spring": "봄", "summer": "여름", "autumn": "가을", "winter": "겨울" },
+  "weekdays": { "monday": "월요일", "tuesday": "화요일", "wednesday": "수요일", "thursday": "목요일", "friday": "금요일", "saturday": "토요일", "sunday": "일요일" },
+  "scratch": { "locked": "카운트다운이 끝나면 이용 가능합니다", "hint": "폰을 흔들어 선물을 확인하세요!", "reveal": "공개", "permission_denied": "권한이 거부되었습니다 — 공개 버튼을 사용하세요" },
+  "form": { "name": "이름", "date": "생년월일", "message": "메시지", "photo": "사진 (선택)", "generate": "링크 생성", "copy": "링크 복사", "save": "저장", "link_ready": "공유 링크가 준비되었습니다!", "photo_error": "사진이 너무 큽니다 (최대 2MB)", "copied": "복사됨!" },
+  "saved": { "title": "저장된 생일", "empty": "저장된 생일이 없습니다", "delete": "삭제", "open": "열기" },
+  "errors": { "invalid_token": "유효하지 않은 링크 — URL을 확인하세요" }
+}

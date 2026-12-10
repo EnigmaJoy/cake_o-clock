@@ -1,0 +1,13 @@
+{
+  "countdown": { "days": "ايام", "hours": "ساعات", "minutes": "دقائق", "seconds": "ثواني" },
+  "facts": { "title": "حقائق عيد الميلاد", "zodiac": "برج الزودياك", "chinese_zodiac": "الزودياك الصيني", "birthstone": "حجر الميلاد", "season": "الموسم", "days_alive": "الايام المعاشة", "birth_weekday": "ولد/ت يوم" },
+  "signs": { "aries": "الحمل", "taurus": "الثور", "gemini": "الجوزاء", "cancer": "السرطان", "leo": "الاسد", "virgo": "العذراء", "libra": "الميزان", "scorpio": "العقرب", "sagittarius": "القوس", "capricorn": "الجدي", "aquarius": "الدلو", "pisces": "الحوت" },
+  "animals": { "rat": "الفار", "ox": "الثور", "tiger": "النمر", "rabbit": "الارنب", "dragon": "التنين", "snake": "الثعبان", "horse": "الحصان", "goat": "الماعز", "monkey": "القرد", "rooster": "الديك", "dog": "الكلب", "pig": "الخنزير" },
+  "stones": { "garnet": "الياقوت الاحمر", "amethyst": "الجمشت", "aquamarine": "الاكوامارين", "diamond": "الماس", "emerald": "الزمرد", "pearl": "اللولو", "ruby": "الياقوت", "peridot": "الزبرجد", "sapphire": "الياقوت الازرق", "opal": "الاوبال", "topaz": "التوباز", "turquoise": "الفيروز" },
+  "seasons": { "spring": "الربيع", "summer": "الصيف", "autumn": "الخريف", "winter": "الشتاء" },
+  "weekdays": { "monday": "الاثنين", "tuesday": "الثلاثاء", "wednesday": "الاربعاء", "thursday": "الخميس", "friday": "الجمعة", "saturday": "السبت", "sunday": "الاحد" },
+  "scratch": { "locked": "متاح عند انتهاء العد التنازلي", "hint": "هز هاتفك للكشف عن هديتك!", "reveal": "كشف", "permission_denied": "تم رفض الاذن — استخدم زر الكشف" },
+  "form": { "name": "الاسم", "date": "تاريخ الميلاد", "message": "رسالة", "photo": "صورة (اختياري)", "generate": "انشاء رابط", "copy": "نسخ الرابط", "save": "حفظ", "link_ready": "رابطك القابل للمشاركة جاهز!", "photo_error": "الصورة كبيرة جدا (الحد الاقصى 2 ميجابايت)", "copied": "تم النسخ!" },
+  "saved": { "title": "اعياد الميلاد المحفوظة", "empty": "لا توجد اعياد ميلاد محفوظة", "delete": "حذف", "open": "فتح" },
+  "errors": { "invalid_token": "رابط غير صالح — يرجى التحقق من URL" }
+}

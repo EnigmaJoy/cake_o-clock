@@ -1,0 +1,13 @@
+{
+  "countdown": { "days": "Dias", "hours": "Horas", "minutes": "Minutos", "seconds": "Segundos" },
+  "facts": { "title": "Datos del cumpleanos", "zodiac": "Signo del zodiaco", "chinese_zodiac": "Zodiaco chino", "birthstone": "Piedra natal", "season": "Estacion", "days_alive": "Dias vividos", "birth_weekday": "Nacido/a un" },
+  "signs": { "aries": "Aries", "taurus": "Tauro", "gemini": "Geminis", "cancer": "Cancer", "leo": "Leo", "virgo": "Virgo", "libra": "Libra", "scorpio": "Escorpio", "sagittarius": "Sagitario", "capricorn": "Capricornio", "aquarius": "Acuario", "pisces": "Piscis" },
+  "animals": { "rat": "Rata", "ox": "Buey", "tiger": "Tigre", "rabbit": "Conejo", "dragon": "Dragon", "snake": "Serpiente", "horse": "Caballo", "goat": "Cabra", "monkey": "Mono", "rooster": "Gallo", "dog": "Perro", "pig": "Cerdo" },
+  "stones": { "garnet": "Granate", "amethyst": "Amatista", "aquamarine": "Aguamarina", "diamond": "Diamante", "emerald": "Esmeralda", "pearl": "Perla", "ruby": "Rubi", "peridot": "Peridoto", "sapphire": "Zafiro", "opal": "Opalo", "topaz": "Topacio", "turquoise": "Turquesa" },
+  "seasons": { "spring": "Primavera", "summer": "Verano", "autumn": "Otono", "winter": "Invierno" },
+  "weekdays": { "monday": "Lunes", "tuesday": "Martes", "wednesday": "Miercoles", "thursday": "Jueves", "friday": "Viernes", "saturday": "Sabado", "sunday": "Domingo" },
+  "scratch": { "locked": "Disponible cuando termine la cuenta atras", "hint": "Agita el telefono para revelar tu regalo!", "reveal": "Revelar", "permission_denied": "Permiso denegado — usa el boton Revelar" },
+  "form": { "name": "Nombre", "date": "Fecha de nacimiento", "message": "Mensaje", "photo": "Foto (opcional)", "generate": "Generar enlace", "copy": "Copiar enlace", "save": "Guardar", "link_ready": "Tu enlace para compartir esta listo!", "photo_error": "Foto demasiado grande (max 2MB)", "copied": "Copiado!" },
+  "saved": { "title": "Cumpleanos guardados", "empty": "No hay cumpleanos guardados", "delete": "Eliminar", "open": "Abrir" },
+  "errors": { "invalid_token": "Enlace no valido — comprueba la URL" }
+}

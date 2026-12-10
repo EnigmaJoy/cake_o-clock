@@ -1,0 +1,13 @@
+{
+  "countdown": { "days": "Dies", "hours": "Hores", "minutes": "Minuts", "seconds": "Segons" },
+  "facts": { "title": "Fets de l'aniversari", "zodiac": "Signe del zodiac", "chinese_zodiac": "Zodiac xines", "birthstone": "Pedra natal", "season": "Estacio", "days_alive": "Dies viscuts", "birth_weekday": "Nascut/da un" },
+  "signs": { "aries": "Aries", "taurus": "Taure", "gemini": "Bessons", "cancer": "Cranc", "leo": "Lleo", "virgo": "Verge", "libra": "Balanca", "scorpio": "Escorpio", "sagittarius": "Sagitari", "capricorn": "Capricorn", "aquarius": "Aquari", "pisces": "Peixos" },
+  "animals": { "rat": "Rata", "ox": "Bou", "tiger": "Tigre", "rabbit": "Conill", "dragon": "Drac", "snake": "Serp", "horse": "Cavall", "goat": "Cabra", "monkey": "Mico", "rooster": "Gall", "dog": "Gos", "pig": "Porc" },
+  "stones": { "garnet": "Granat", "amethyst": "Ametista", "aquamarine": "Aiguamarina", "diamond": "Diamant", "emerald": "Maragda", "pearl": "Perla", "ruby": "Robi", "peridot": "Peridot", "sapphire": "Safir", "opal": "Opal", "topaz": "Topazi", "turquoise": "Turquesa" },
+  "seasons": { "spring": "Primavera", "summer": "Estiu", "autumn": "Tardor", "winter": "Hivern" },
+  "weekdays": { "monday": "Dilluns", "tuesday": "Dimarts", "wednesday": "Dimecres", "thursday": "Dijous", "friday": "Divendres", "saturday": "Dissabte", "sunday": "Diumenge" },
+  "scratch": { "locked": "Disponible quan acabi el compte enrere", "hint": "Agita el telefon per descobrir el teu regal!", "reveal": "Revelar", "permission_denied": "Perms denegat — usa el boto Revelar" },
+  "form": { "name": "Nom", "date": "Data de naixement", "message": "Missatge", "photo": "Foto (opcional)", "generate": "Generar enllaç", "copy": "Copiar enllaç", "save": "Desar", "link_ready": "El teu enllaç per compartir esta llest!", "photo_error": "Foto massa gran (max 2MB)", "copied": "Copiat!" },
+  "saved": { "title": "Aniversaris desats", "empty": "No hi ha aniversaris desats", "delete": "Eliminar", "open": "Obrir" },
+  "errors": { "invalid_token": "Enllac no valid — comprova l'URL" }
+}

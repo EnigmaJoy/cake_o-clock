@@ -1,0 +1,13 @@
+{
+  "countdown": { "days": "Jours", "hours": "Heures", "minutes": "Minutes", "seconds": "Secondes" },
+  "facts": { "title": "Faits d'anniversaire", "zodiac": "Signe du zodiaque", "chinese_zodiac": "Zodiaque chinois", "birthstone": "Pierre de naissance", "season": "Saison", "days_alive": "Jours vecus", "birth_weekday": "Ne(e) un" },
+  "signs": { "aries": "Belier", "taurus": "Taureau", "gemini": "Gemeaux", "cancer": "Cancer", "leo": "Lion", "virgo": "Vierge", "libra": "Balance", "scorpio": "Scorpion", "sagittarius": "Sagittaire", "capricorn": "Capricorne", "aquarius": "Verseau", "pisces": "Poissons" },
+  "animals": { "rat": "Rat", "ox": "Boeuf", "tiger": "Tigre", "rabbit": "Lapin", "dragon": "Dragon", "snake": "Serpent", "horse": "Cheval", "goat": "Chevre", "monkey": "Singe", "rooster": "Coq", "dog": "Chien", "pig": "Cochon" },
+  "stones": { "garnet": "Grenat", "amethyst": "Amethyste", "aquamarine": "Aigue-marine", "diamond": "Diamant", "emerald": "Emeraude", "pearl": "Perle", "ruby": "Rubis", "peridot": "Peridot", "sapphire": "Saphir", "opal": "Opale", "topaz": "Topaze", "turquoise": "Turquoise" },
+  "seasons": { "spring": "Printemps", "summer": "Ete", "autumn": "Automne", "winter": "Hiver" },
+  "weekdays": { "monday": "Lundi", "tuesday": "Mardi", "wednesday": "Mercredi", "thursday": "Jeudi", "friday": "Vendredi", "saturday": "Samedi", "sunday": "Dimanche" },
+  "scratch": { "locked": "Disponible quand le compte a rebours se termine", "hint": "Secouez votre telephone pour reveler votre cadeau!", "reveal": "Reveler", "permission_denied": "Permission refusee — utilisez le bouton Reveler" },
+  "form": { "name": "Prenom", "date": "Date de naissance", "message": "Message", "photo": "Photo (facultative)", "generate": "Generer le lien", "copy": "Copier le lien", "save": "Enregistrer", "link_ready": "Votre lien a partager est pret!", "photo_error": "Photo trop grande (max 2 Mo)", "copied": "Copie!" },
+  "saved": { "title": "Anniversaires sauvegardes", "empty": "Aucun anniversaire sauvegarde", "delete": "Supprimer", "open": "Ouvrir" },
+  "errors": { "invalid_token": "Lien invalide — verifiez l'URL" }
+}

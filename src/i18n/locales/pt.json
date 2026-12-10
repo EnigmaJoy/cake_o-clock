@@ -1,0 +1,13 @@
+{
+  "countdown": { "days": "Dias", "hours": "Horas", "minutes": "Minutos", "seconds": "Segundos" },
+  "facts": { "title": "Factos do aniversario", "zodiac": "Signo do zodiaco", "chinese_zodiac": "Zodiaco chines", "birthstone": "Pedra natal", "season": "Estacao", "days_alive": "Dias vividos", "birth_weekday": "Nascido/a numa" },
+  "signs": { "aries": "Aries", "taurus": "Touro", "gemini": "Gemeos", "cancer": "Cancer", "leo": "Leao", "virgo": "Virgem", "libra": "Libra", "scorpio": "Escorpiao", "sagittarius": "Sagitario", "capricorn": "Capricornio", "aquarius": "Aquario", "pisces": "Peixes" },
+  "animals": { "rat": "Rato", "ox": "Boi", "tiger": "Tigre", "rabbit": "Coelho", "dragon": "Dragao", "snake": "Cobra", "horse": "Cavalo", "goat": "Cabra", "monkey": "Macaco", "rooster": "Galo", "dog": "Cao", "pig": "Porco" },
+  "stones": { "garnet": "Granada", "amethyst": "Ametista", "aquamarine": "Agua-marinha", "diamond": "Diamante", "emerald": "Esmeralda", "pearl": "Perola", "ruby": "Rubi", "peridot": "Peridoto", "sapphire": "Safira", "opal": "Opala", "topaz": "Topazio", "turquoise": "Turquesa" },
+  "seasons": { "spring": "Primavera", "summer": "Verao", "autumn": "Outono", "winter": "Inverno" },
+  "weekdays": { "monday": "Segunda-feira", "tuesday": "Terca-feira", "wednesday": "Quarta-feira", "thursday": "Quinta-feira", "friday": "Sexta-feira", "saturday": "Sabado", "sunday": "Domingo" },
+  "scratch": { "locked": "Disponivel quando a contagem regressiva terminar", "hint": "Agite o telefone para revelar o seu presente!", "reveal": "Revelar", "permission_denied": "Permissao negada — use o botao Revelar" },
+  "form": { "name": "Nome", "date": "Data de nascimento", "message": "Mensagem", "photo": "Foto (opcional)", "generate": "Gerar link", "copy": "Copiar link", "save": "Guardar", "link_ready": "O seu link para partilhar esta pronto!", "photo_error": "Foto muito grande (max 2MB)", "copied": "Copiado!" },
+  "saved": { "title": "Aniversarios guardados", "empty": "Nenhum aniversario guardado", "delete": "Eliminar", "open": "Abrir" },
+  "errors": { "invalid_token": "Link invalido — verifique o URL" }
+}
