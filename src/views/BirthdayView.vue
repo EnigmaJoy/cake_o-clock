@@ -96,7 +96,7 @@ function onCountdownOver() {
         <!-- Facts area -->
         <div class="area-facts">
           <BirthdayFacts :birthdate="payload.birthdate" />
-          <BonusCard :extra="payload.x" :unlocked="scratchUnlocked" />
+          <BonusCard :extra="payload.x" :unlocked="scratchUnlocked" style="margin-top:24px" />
         </div>
       </div>
     </template>
