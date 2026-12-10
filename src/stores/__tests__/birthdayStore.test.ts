@@ -17,7 +17,7 @@ describe('birthdayStore', () => {
     const store = useBirthdayStore()
     store.add('Anna — 11/12/2006', 'abc123')
     expect(store.saved).toHaveLength(1)
-    expect(store.saved[0].label).toBe('Anna — 11/12/2006')
+    expect(store.saved[0]!.label).toBe('Anna — 11/12/2006')
   })
 
   it('removes a birthday by token', () => {
@@ -26,7 +26,7 @@ describe('birthdayStore', () => {
     store.add('Marco', 'tok2')
     store.remove('tok1')
     expect(store.saved).toHaveLength(1)
-    expect(store.saved[0].label).toBe('Marco')
+    expect(store.saved[0]!.label).toBe('Marco')
   })
 
   it('persists to localStorage on add', async () => {

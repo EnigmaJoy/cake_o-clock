@@ -1,6 +1,6 @@
 import type { BirthdayFacts } from '@/types/birthday'
 
-const ZODIAC_SIGNS = [
+const ZODIAC_SIGNS: { key: string; from: [number, number]; to: [number, number] }[] = [
   { key: 'capricorn',   from: [12, 22], to: [12, 31] },
   { key: 'capricorn',   from: [1,  1],  to: [1,  19] },
   { key: 'aquarius',    from: [1,  20], to: [2,  18] },
@@ -49,11 +49,11 @@ export function useBirthdayFacts(birthdate: string): { facts: BirthdayFacts } {
 
   const facts: BirthdayFacts = {
     zodiacKey:        getZodiac(month, day),
-    chineseZodiacKey: CHINESE_ZODIAC[(year - 1900) % 12],
-    birthstoneKey:    BIRTHSTONES[month - 1],
+    chineseZodiacKey: CHINESE_ZODIAC[(year - 1900) % 12] ?? 'rat',
+    birthstoneKey:    BIRTHSTONES[month - 1] ?? 'garnet',
     seasonKey:        getSeason(month, day),
     daysAlive:        Math.floor((Date.now() - date.getTime()) / 86_400_000),
-    weekdayKey:       WEEKDAYS[date.getUTCDay()],
+    weekdayKey:       WEEKDAYS[date.getUTCDay()] ?? 'monday',
   }
 
   return { facts }
