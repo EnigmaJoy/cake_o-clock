@@ -61,6 +61,7 @@
     "no_server": "no server involved",
     "save_sub": "Saved in this browser only, for when the chat gets buried.",
     "edit": "Edit details",
+    "time_placeholder": "optional",
     "time_hint": "Add a time if you know the exact hour"
   },
   "view": {

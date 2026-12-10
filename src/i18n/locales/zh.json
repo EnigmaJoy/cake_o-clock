@@ -38,6 +38,7 @@
     "no_server": "无服务器参与",
     "save_sub": "仅保存在此浏览器，以防聊天记录被埋没。",
     "edit": "编辑详情",
+    "time_placeholder": "可选",
     "time_hint": "如果知道具体时间，请填写"
   },
   "view": {

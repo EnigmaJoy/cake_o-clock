@@ -38,6 +38,7 @@
     "no_server": "aucun serveur impliqué",
     "save_sub": "Enregistré dans ce navigateur uniquement, au cas où le chat serait enseveli.",
     "edit": "Modifier les détails",
+    "time_placeholder": "facultative",
     "time_hint": "Ajoutez l'heure si vous la connaissez"
   },
   "view": {

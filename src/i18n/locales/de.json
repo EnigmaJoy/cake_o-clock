@@ -38,6 +38,7 @@
     "no_server": "kein Server involviert",
     "save_sub": "Nur in diesem Browser gespeichert, falls der Chat mal begraben wird.",
     "edit": "Details bearbeiten",
+    "time_placeholder": "optional",
     "time_hint": "Uhrzeit hinzufügen, falls bekannt"
   },
   "view": {

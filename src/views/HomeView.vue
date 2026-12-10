@@ -139,6 +139,8 @@ const linkShort = computed(() => {
                 type="time"
                 class="input input--time"
                 style="min-height:48px;font-size:16px"
+                :placeholder="t('form.time_placeholder')"
+                :aria-label="t('form.time_placeholder')"
               />
             </div>
             <span class="field-hint">{{ t('form.time_hint') }}</span>
@@ -382,5 +384,5 @@ const linkShort = computed(() => {
 }
 .date-time-row .input { flex: 1 1 140px; }
 .input--time { max-width: 140px; }
-.field-hint { font-size: 12px; color: var(--color-neutral-700); padding-left: 18px; }
+.field-hint { font-size: 12px; color: var(--color-neutral-700); margin-top: 6px; padding-left: 18px; }
 </style>

@@ -38,6 +38,7 @@
     "no_server": "sense servidor implicat",
     "save_sub": "Desat només en aquest navegador, per si el xat es perd.",
     "edit": "Edita els detalls",
+    "time_placeholder": "opcional",
     "time_hint": "Afegeix l'hora si la coneixes"
   },
   "view": {
