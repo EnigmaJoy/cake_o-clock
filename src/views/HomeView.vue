@@ -63,7 +63,7 @@ async function generate() {
     ...(photo ? { photo } : {}),
   }
   const token = encode(payload)
-  generatedLink.value = `${window.location.origin}/b/${token}`
+  generatedLink.value = `${window.location.origin}${import.meta.env.BASE_URL}b/${token}`
   if (saveLocal.value) {
     store.add(`${name.value} — ${birthdate.value}`, token)
   }
