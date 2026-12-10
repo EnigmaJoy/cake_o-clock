@@ -7,19 +7,15 @@ import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 import SavedBirthdays from '@/components/SavedBirthdays.vue'
 
 const { t } = useI18n()
-const { encode, compressPhoto } = useTokenCodec()
+const { encode } = useTokenCodec()
 const store = useBirthdayStore()
 
 const name = ref('')
 const birthdate = ref('')
 const birthtime = ref('')
 const message = ref('')
-const photoFile = ref<File | null>(null)
-const photoPreview = ref<string | null>(null)
-const photoKB = ref(0)
 const generatedLink = ref('')
 const copied = ref(false)
-const photoError = ref('')
 const saveLocal = ref(true)
 
 const isValid = computed(() =>
@@ -29,41 +25,15 @@ const isValid = computed(() =>
 const msgCount = computed(() => message.value.length)
 const nameOr = computed(() => name.value.trim() || 'them')
 
-async function onPhotoChange(e: Event) {
-  const file = (e.target as HTMLInputElement).files?.[0]
-  if (!file) return
-  if (file.size > 2 * 1024 * 1024) {
-    photoError.value = t('form.photo_error')
-    return
-  }
-  photoError.value = ''
-  photoFile.value = file
-  photoPreview.value = URL.createObjectURL(file)
-}
-
-function removePhoto() {
-  photoFile.value = null
-  photoPreview.value = null
-  photoKB.value = 0
-  photoError.value = ''
-}
-
 async function generate() {
-  let photo: string | undefined
-  if (photoFile.value) {
-    photo = await compressPhoto(photoFile.value)
-    photoKB.value = Math.round((photo.length * 3) / 4 / 1024)
-  }
-
   const payload = {
     name: name.value.trim(),
     birthdate: birthdate.value,
     message: message.value.trim(),
     ...(birthtime.value ? { time: birthtime.value } : {}),
-    ...(photo ? { photo } : {}),
   }
   const token = encode(payload)
-  generatedLink.value = `${window.location.origin}${import.meta.env.BASE_URL}b/${token}`
+  generatedLink.value = `${window.location.origin}${import.meta.env.BASE_URL}#/b/${token}`
   if (saveLocal.value) {
     store.add(`${name.value} — ${birthdate.value}`, token)
   }
@@ -77,12 +47,12 @@ async function copyLink() {
 
 function saveLink() {
   const label = `${name.value} — ${birthdate.value}`
-  const token = generatedLink.value.split('/b/')[1] ?? ''
+  const token = generatedLink.value.split('#/b/')[1] ?? ''
   store.add(label, token)
 }
 
 const tokenChars = computed(() =>
-  generatedLink.value ? generatedLink.value.split('/b/')[1]?.length ?? 0 : 0
+  generatedLink.value ? generatedLink.value.split('#/b/')[1]?.length ?? 0 : 0
 )
 
 const linkShort = computed(() => {
@@ -157,42 +127,6 @@ const linkShort = computed(() => {
               required
             />
             <div class="msg-counter">{{ msgCount }}/500 · {{ t('form.msg_hint') }}</div>
-          </div>
-
-          <div class="field">
-            <label>{{ t('form.photo') }}</label>
-            <div>
-              <label
-                v-if="!photoPreview"
-                class="photo-dropzone"
-                :class="{ 'photo-dropzone--error': photoError }"
-              >
-                <span class="photo-icon-wrap">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="17 8 12 3 7 8"></polyline>
-                    <line x1="12" x2="12" y1="3" y2="15"></line>
-                  </svg>
-                </span>
-                <span class="photo-dropzone-text">
-                  <span class="photo-dropzone-title">{{ t('form.photo_add_title') }}</span>
-                  <span class="photo-dropzone-sub">{{ t('form.photo_add_sub') }}</span>
-                </span>
-                <input type="file" accept="image/*" @change="onPhotoChange" style="display:none" />
-              </label>
-              <div v-else class="photo-preview-row">
-                <div
-                  class="photo-thumb washed"
-                  :style="{ backgroundImage: `url(${photoPreview})` }"
-                />
-                <span class="photo-preview-info">
-                  <span class="photo-preview-title">{{ t('form.photo_squashed') }}</span>
-                  <span class="photo-preview-sub">{{ photoKB ? t('form.photo_kb', { kb: photoKB }) : '…' }}</span>
-                </span>
-                <button type="button" class="btn btn-ghost" @click="removePhoto" style="font-size:14px;min-height:44px;padding:0 12px">{{ t('form.photo_remove') }}</button>
-              </div>
-              <span v-if="photoError" class="photo-error">{{ photoError }}</span>
-            </div>
           </div>
 
           <button
