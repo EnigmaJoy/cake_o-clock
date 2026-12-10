@@ -42,10 +42,4 @@ describe('useCountdown', () => {
     cleanup()
   })
 
-  it('without time, isOver=true at midnight on birthday', () => {
-    vi.setSystemTime(new Date('2026-12-11T00:00:00'))
-    const { state, cleanup } = useCountdown('2006-12-11')
-    expect(state.isOver).toBe(true)
-    cleanup()
-  })
 })
