@@ -3,4 +3,14 @@
 node_modules/
 dist/
 
-.worktrees/
+# Claude Code local settings
+.claude/
+
+# IntelliJ IDEA
+.idea/
+
+# VS Code personal settings
+.vscode/settings.json
+
+# Internal planning docs
+docs/superpowers/
