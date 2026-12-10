@@ -33,4 +33,16 @@ describe('CountdownTimer', () => {
     await w.vm.$nextTick()
     expect(w.emitted('countdown-over')).toBeTruthy()
   })
+
+  it('does not emit countdown-over when time is in the future on birthday', async () => {
+    // Birthday is today, but time is 2 hours ahead → still counting down
+    vi.setSystemTime(new Date('2026-12-11T08:00:00'))
+    const w = mount(CountdownTimer, {
+      props: { birthdate: '2026-12-11', time: '10:00' },
+      global: { plugins: [i18n] },
+    })
+    vi.advanceTimersByTime(2000)
+    await w.vm.$nextTick()
+    expect(w.emitted('countdown-over')).toBeFalsy()
+  })
 })

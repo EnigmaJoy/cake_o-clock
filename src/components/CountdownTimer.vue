@@ -3,11 +3,11 @@ import { watch, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useCountdown } from '@/composables/useCountdown'
 
-const props = defineProps<{ birthdate: string }>()
+const props = defineProps<{ birthdate: string; time?: string }>()
 const emit = defineEmits<{ (e: 'countdown-over'): void }>()
 
 const { t } = useI18n()
-const { state } = useCountdown(props.birthdate)
+const { state } = useCountdown(props.birthdate, props.time)
 
 const birth = new Date(props.birthdate)
 function isBirthdayToday() {
@@ -20,7 +20,7 @@ watch(() => state.isOver, (over) => {
 })
 
 onMounted(() => {
-  if (state.isOver || isBirthdayToday()) emit('countdown-over')
+  if (state.isOver || (isBirthdayToday() && !props.time)) emit('countdown-over')
 })
 </script>
 

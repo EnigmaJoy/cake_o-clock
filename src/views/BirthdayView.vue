@@ -76,6 +76,7 @@ function onCountdownOver() {
 
           <CountdownTimer
             :birthdate="payload.birthdate"
+            :time="payload.time"
             @countdown-over="onCountdownOver"
           />
 
