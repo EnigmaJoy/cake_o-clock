@@ -39,7 +39,15 @@
     "save_sub": "Desat només en aquest navegador, per si el xat es perd.",
     "edit": "Edita els detalls",
     "time_placeholder": "opcional",
-    "time_hint": "Afegeix l'hora si la coneixes"
+    "time_hint": "Afegeix l'hora si la coneixes",
+    "bonus_label": "Carta bonus",
+    "bonus_game": "Regala un joc",
+    "bonus_fact": "Curiositat",
+    "bonus_nothing": "Res",
+    "bonus_game_title": "Títol del joc",
+    "bonus_game_link": "Enllaç de regal o botiga",
+    "bonus_fact_placeholder": "Comparteix alguna cosa divertida sobre el seu aniversari…",
+    "bonus_fact_hint": "{n}/200"
   },
   "view": {
     "coming_in": "Alguna cosa s'acosta en",

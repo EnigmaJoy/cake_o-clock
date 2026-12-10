@@ -39,7 +39,15 @@
     "save_sub": "Nur in diesem Browser gespeichert, falls der Chat mal begraben wird.",
     "edit": "Details bearbeiten",
     "time_placeholder": "optional",
-    "time_hint": "Uhrzeit hinzufügen, falls bekannt"
+    "time_hint": "Uhrzeit hinzufügen, falls bekannt",
+    "bonus_label": "Bonuskarte",
+    "bonus_game": "Spiel schenken",
+    "bonus_fact": "Fun Fact",
+    "bonus_nothing": "Nichts",
+    "bonus_game_title": "Spieltitel",
+    "bonus_game_link": "Geschenk- oder Shop-Link",
+    "bonus_fact_placeholder": "Teile eine lustige Tatsache über ihren Geburtstag…",
+    "bonus_fact_hint": "{n}/200"
   },
   "view": {
     "coming_in": "Es ist bald soweit",

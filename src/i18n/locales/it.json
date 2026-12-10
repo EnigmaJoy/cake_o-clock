@@ -39,7 +39,15 @@
     "save_sub": "Salvato solo in questo browser, per quando la chat si perde.",
     "edit": "Modifica i dettagli",
     "time_placeholder": "facoltativa",
-    "time_hint": "Aggiungi l'ora se la conosci"
+    "time_hint": "Aggiungi l'ora se la conosci",
+    "bonus_label": "Carta bonus",
+    "bonus_game": "Regala un gioco",
+    "bonus_fact": "Curiosità",
+    "bonus_nothing": "Niente",
+    "bonus_game_title": "Titolo del gioco",
+    "bonus_game_link": "Link regalo o negozio",
+    "bonus_fact_placeholder": "Condividi una curiosità sul loro compleanno…",
+    "bonus_fact_hint": "{n}/200"
   },
   "view": {
     "coming_in": "Qualcosa sta arrivando tra",

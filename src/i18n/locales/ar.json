@@ -39,7 +39,15 @@
     "save_sub": "محفوظ في هذا المتصفح فقط، لحين ضياع المحادثة.",
     "edit": "تعديل التفاصيل",
     "time_placeholder": "اختياري",
-    "time_hint": "أضف الوقت إذا كنت تعرفه"
+    "time_hint": "أضف الوقت إذا كنت تعرفه",
+    "bonus_label": "بطاقة المكافأة",
+    "bonus_game": "أهدِ لعبة",
+    "bonus_fact": "معلومة مثيرة",
+    "bonus_nothing": "لا شيء",
+    "bonus_game_title": "اسم اللعبة",
+    "bonus_game_link": "رابط الهدية أو المتجر",
+    "bonus_fact_placeholder": "شارك شيئاً مثيراً عن عيد ميلادهم…",
+    "bonus_fact_hint": "{n}/200"
   },
   "view": {
     "coming_in": "شيء قادم خلال",

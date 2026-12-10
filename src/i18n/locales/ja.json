@@ -39,7 +39,15 @@
     "save_sub": "このブラウザにのみ保存。チャットが埋もれたときのために。",
     "edit": "詳細を編集",
     "time_placeholder": "任意",
-    "time_hint": "時刻がわかれば入力してください"
+    "time_hint": "時刻がわかれば入力してください",
+    "bonus_label": "ボーナスカード",
+    "bonus_game": "ゲームを贈る",
+    "bonus_fact": "豆知識",
+    "bonus_nothing": "なし",
+    "bonus_game_title": "ゲームタイトル",
+    "bonus_game_link": "ギフトまたはストアリンク",
+    "bonus_fact_placeholder": "誕生日にまつわる面白いことを教えてあげよう…",
+    "bonus_fact_hint": "{n}/200"
   },
   "view": {
     "coming_in": "あと",

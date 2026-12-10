@@ -5,6 +5,7 @@ import { useTokenCodec } from '@/composables/useTokenCodec'
 import { useBirthdayStore } from '@/stores/birthdayStore'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 import SavedBirthdays from '@/components/SavedBirthdays.vue'
+import type { BonusExtra } from '@/types/birthday'
 
 const { t } = useI18n()
 const { encode } = useTokenCodec()
@@ -17,6 +18,12 @@ const message = ref('')
 const generatedLink = ref('')
 const copied = ref(false)
 const saveLocal = ref(true)
+const bonusType = ref<'nothing' | 'game' | 'fact'>('nothing')
+const gameTitle = ref('')
+const gameStore = ref<'Steam' | 'Epic' | 'GOG' | 'Other'>('Steam')
+const gameLink = ref('')
+const funFact = ref('')
+const funFactCount = computed(() => funFact.value.length)
 
 const isValid = computed(() =>
   name.value.trim() !== '' && birthdate.value !== '' && message.value.trim() !== ''
@@ -26,11 +33,19 @@ const msgCount = computed(() => message.value.length)
 const nameOr = computed(() => name.value.trim() || 'them')
 
 async function generate() {
+  const x: BonusExtra | undefined =
+    bonusType.value === 'game' && gameTitle.value.trim()
+      ? { t: 'g', g: gameTitle.value.trim(), s: gameStore.value, u: gameLink.value.trim() }
+      : bonusType.value === 'fact' && funFact.value.trim()
+      ? { t: 'f', f: funFact.value.trim() }
+      : undefined
+
   const payload = {
     name: name.value.trim(),
     birthdate: birthdate.value,
     message: message.value.trim(),
     ...(birthtime.value ? { time: birthtime.value } : {}),
+    ...(x ? { x } : {}),
   }
   const token = encode(payload)
   generatedLink.value = `${window.location.origin}${import.meta.env.BASE_URL}#/b/${token}`
@@ -127,6 +142,71 @@ const linkShort = computed(() => {
               required
             />
             <div class="msg-counter">{{ msgCount }}/500 · {{ t('form.msg_hint') }}</div>
+          </div>
+
+          <!-- Bonus card section -->
+          <div class="field">
+            <label>{{ t('form.bonus_label') }}</label>
+            <div class="bonus-toggle-row">
+              <button
+                type="button"
+                class="btn bonus-pill"
+                :class="{ 'bonus-pill--active': bonusType === 'game' }"
+                @click="bonusType = bonusType === 'game' ? 'nothing' : 'game'"
+              >{{ t('form.bonus_game') }}</button>
+              <button
+                type="button"
+                class="btn bonus-pill"
+                :class="{ 'bonus-pill--active': bonusType === 'fact' }"
+                @click="bonusType = bonusType === 'fact' ? 'nothing' : 'fact'"
+              >{{ t('form.bonus_fact') }}</button>
+              <button
+                type="button"
+                class="btn bonus-pill"
+                :class="{ 'bonus-pill--active': bonusType === 'nothing' }"
+                @click="bonusType = 'nothing'"
+              >{{ t('form.bonus_nothing') }}</button>
+            </div>
+
+            <!-- Game panel -->
+            <div v-if="bonusType === 'game'" class="bonus-panel">
+              <input
+                v-model="gameTitle"
+                type="text"
+                class="input"
+                :placeholder="t('form.bonus_game_title')"
+                style="min-height:48px;font-size:16px"
+              />
+              <div class="store-row">
+                <button
+                  v-for="s in (['Steam','Epic','GOG','Other'] as const)"
+                  :key="s"
+                  type="button"
+                  class="btn store-pill"
+                  :class="{ 'store-pill--active': gameStore === s }"
+                  @click="gameStore = s"
+                >{{ s }}</button>
+              </div>
+              <input
+                v-model="gameLink"
+                type="url"
+                class="input"
+                :placeholder="t('form.bonus_game_link')"
+                style="min-height:48px;font-size:16px"
+              />
+            </div>
+
+            <!-- Fun fact panel -->
+            <div v-if="bonusType === 'fact'" class="bonus-panel">
+              <textarea
+                v-model="funFact"
+                class="input"
+                maxlength="200"
+                :placeholder="t('form.bonus_fact_placeholder')"
+                style="min-height:100px;border-radius:28px;padding:14px 18px;font-size:16px;line-height:1.5"
+              />
+              <div class="msg-counter">{{ t('form.bonus_fact_hint', { n: funFactCount }) }}</div>
+            </div>
           </div>
 
           <button
@@ -319,4 +399,23 @@ const linkShort = computed(() => {
 .date-time-row .input { flex: 1 1 140px; }
 .input--time { max-width: 140px; }
 .field-hint { font-size: 12px; color: var(--color-neutral-700); margin-top: 6px; padding-left: 18px; }
+
+/* Bonus card */
+.bonus-toggle-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.bonus-pill {
+  min-height: 44px; padding: 0 18px; font-size: 14px;
+  border: 1px solid var(--color-divider); border-radius: 999px;
+}
+.bonus-pill--active { background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent); }
+.bonus-panel {
+  display: flex; flex-direction: column; gap: 12px;
+  background: var(--color-surface); border-radius: 28px; padding: 18px;
+  margin-top: 4px;
+}
+.store-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.store-pill {
+  min-height: 36px; padding: 0 14px; font-size: 13px;
+  border: 1px solid var(--color-divider); border-radius: 999px;
+}
+.store-pill--active { background: var(--color-accent-2); color: var(--color-bg); border-color: var(--color-accent-2); }
 </style>

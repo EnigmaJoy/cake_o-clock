@@ -39,7 +39,15 @@
     "save_sub": "Enregistré dans ce navigateur uniquement, au cas où le chat serait enseveli.",
     "edit": "Modifier les détails",
     "time_placeholder": "facultative",
-    "time_hint": "Ajoutez l'heure si vous la connaissez"
+    "time_hint": "Ajoutez l'heure si vous la connaissez",
+    "bonus_label": "Carte bonus",
+    "bonus_game": "Offrir un jeu",
+    "bonus_fact": "Le saviez-vous",
+    "bonus_nothing": "Rien",
+    "bonus_game_title": "Titre du jeu",
+    "bonus_game_link": "Lien cadeau ou boutique",
+    "bonus_fact_placeholder": "Partagez quelque chose d'amusant sur leur anniversaire…",
+    "bonus_fact_hint": "{n}/200"
   },
   "view": {
     "coming_in": "Quelque chose arrive dans",

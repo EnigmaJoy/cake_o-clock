@@ -39,7 +39,15 @@
     "save_sub": "이 브라우저에만 저장됩니다. 채팅이 묻혔을 때를 대비해서요.",
     "edit": "세부정보 수정",
     "time_placeholder": "선택 사항",
-    "time_hint": "정확한 시간을 알고 있으면 추가하세요"
+    "time_hint": "정확한 시간을 알고 있으면 추가하세요",
+    "bonus_label": "보너스 카드",
+    "bonus_game": "게임 선물하기",
+    "bonus_fact": "재미있는 사실",
+    "bonus_nothing": "없음",
+    "bonus_game_title": "게임 제목",
+    "bonus_game_link": "선물 또는 스토어 링크",
+    "bonus_fact_placeholder": "생일에 대한 재미있는 사실을 공유해보세요…",
+    "bonus_fact_hint": "{n}/200"
   },
   "view": {
     "coming_in": "남은 시간",

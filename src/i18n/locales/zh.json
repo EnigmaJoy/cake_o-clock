@@ -39,7 +39,15 @@
     "save_sub": "仅保存在此浏览器，以防聊天记录被埋没。",
     "edit": "编辑详情",
     "time_placeholder": "可选",
-    "time_hint": "如果知道具体时间，请填写"
+    "time_hint": "如果知道具体时间，请填写",
+    "bonus_label": "奖励卡",
+    "bonus_game": "赠送游戏",
+    "bonus_fact": "趣味事实",
+    "bonus_nothing": "无",
+    "bonus_game_title": "游戏名称",
+    "bonus_game_link": "礼品或商店链接",
+    "bonus_fact_placeholder": "分享一个关于他们生日的有趣事实…",
+    "bonus_fact_hint": "{n}/200"
   },
   "view": {
     "coming_in": "倒计时",

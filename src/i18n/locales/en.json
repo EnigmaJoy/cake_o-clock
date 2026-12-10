@@ -62,7 +62,15 @@
     "save_sub": "Saved in this browser only, for when the chat gets buried.",
     "edit": "Edit details",
     "time_placeholder": "optional",
-    "time_hint": "Add a time if you know the exact hour"
+    "time_hint": "Add a time if you know the exact hour",
+    "bonus_label": "Bonus card",
+    "bonus_game": "Gift a game",
+    "bonus_fact": "Fun fact",
+    "bonus_nothing": "Nothing",
+    "bonus_game_title": "Game title",
+    "bonus_game_link": "Gift or store link",
+    "bonus_fact_placeholder": "Share something fun about their birthday…",
+    "bonus_fact_hint": "{n}/200"
   },
   "view": {
     "coming_in": "Something's coming in",
