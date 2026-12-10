@@ -22,6 +22,5 @@
     "jsxImportSource": "vue",
     "strict": true
   },
-  "include": ["env.d.ts", "src/**/*", "src/**/*.vue"],
-  "exclude": ["src/**/__tests__/*"]
+  "include": ["env.d.ts", "src/**/*", "src/**/*.vue", "src/**/__tests__/**/*.ts"]
 }
