@@ -1,12 +1,18 @@
 import { reactive, onUnmounted } from 'vue'
 import type { CountdownResult } from '@/types/birthday'
 
-function getNextBirthday(birthdate: string): Date {
+function getNextBirthday(birthdate: string, time?: string): Date {
   const now = new Date()
   const birth = new Date(birthdate)
-  const next = new Date(now.getFullYear(), birth.getUTCMonth(), birth.getUTCDate(), 0, 0, 0, 0)
-  // If birthday was strictly before now (not at midnight today), push to next year
-  if (next.getTime() < now.getTime()) next.setFullYear(now.getFullYear() + 1)
+  const [h, m] = time ? time.split(':').map(Number) : [0, 0]
+  const next = new Date(now.getFullYear(), birth.getUTCMonth(), birth.getUTCDate(), h, m, 0, 0)
+  // Only advance to next year when the birthday date itself is strictly in the past
+  // (i.e. the calendar date has passed, not just the time-of-day).
+  // If today IS the birthday but the time has already passed, leave `next` as-is so
+  // computeDiff sees diff <= 0 and returns isOver: true.
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0)
+  const nextMidnight  = new Date(now.getFullYear(), birth.getUTCMonth(), birth.getUTCDate(), 0, 0, 0, 0)
+  if (nextMidnight.getTime() < todayMidnight.getTime()) next.setFullYear(now.getFullYear() + 1)
   return next
 }
 
@@ -22,8 +28,8 @@ function computeDiff(target: Date): CountdownResult {
   }
 }
 
-export function useCountdown(birthdate: string) {
-  const target = getNextBirthday(birthdate)
+export function useCountdown(birthdate: string, time?: string) {
+  const target = getNextBirthday(birthdate, time)
   const state = reactive<CountdownResult>(computeDiff(target))
 
   const timer = setInterval(() => {

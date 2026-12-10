@@ -2,7 +2,8 @@ export interface BirthdayPayload {
   name: string
   birthdate: string // YYYY-MM-DD
   message: string
-  photo?: string   // base64 data URL (compressed)
+  photo?: string    // base64 data URL (compressed)
+  time?: string     // HH:MM (optional — countdown ends at this time)
 }
 
 export interface SavedBirthday {
