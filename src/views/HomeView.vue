@@ -55,7 +55,7 @@ async function copyLink() {
 
 function saveLink() {
   const label = `${name.value} — ${birthdate.value}`
-  const token = generatedLink.value.split('/b/')[1]
+  const token = generatedLink.value.split('/b/')[1] ?? ''
   store.add(label, token)
 }
 </script>
