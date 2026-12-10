@@ -31,6 +31,7 @@ describe('BonusCard', () => {
     expect(w.text()).toContain('Stardew Valley')
     expect(w.text()).toContain('A gift on Steam')
     expect(w.find('a').attributes('href')).toBe('https://store.steampowered.com')
+    expect(w.find('a').attributes('rel')).toBe('noopener')
   })
 
   it('shows fun fact card when unlocked and type is fact', () => {
