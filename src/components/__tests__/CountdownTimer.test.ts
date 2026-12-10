@@ -16,10 +16,10 @@ describe('CountdownTimer', () => {
       props: { birthdate: '2006-12-11' },
       global: { plugins: [i18n] },
     })
-    expect(w.text()).toContain('Days')
-    expect(w.text()).toContain('Hours')
-    expect(w.text()).toContain('Minutes')
-    expect(w.text()).toContain('Seconds')
+    expect(w.text()).toContain('days')
+    expect(w.text()).toContain('hours')
+    expect(w.text()).toContain('minutes')
+    expect(w.text()).toContain('seconds')
   })
 
   it('emits countdown-over when isOver becomes true', async () => {

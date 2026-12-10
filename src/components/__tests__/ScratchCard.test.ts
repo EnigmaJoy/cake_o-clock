@@ -12,7 +12,7 @@ describe('ScratchCard', () => {
       props: { message: 'Hello!', photo: null, unlocked: false },
       global: { plugins: [i18n] },
     })
-    expect(w.text()).toContain('Available when the countdown ends')
+    expect(w.text()).toContain('Locked until the big day')
   })
 
   it('shows hint when unlocked=true', () => {

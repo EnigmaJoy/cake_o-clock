@@ -1,5 +1,5 @@
 {
-  "countdown": { "days": "Days", "hours": "Hours", "minutes": "Minutes", "seconds": "Seconds" },
+  "countdown": { "days": "days", "hours": "hours", "minutes": "minutes", "seconds": "seconds" },
   "facts": {
     "title": "Birthday Facts",
     "zodiac": "Zodiac Sign", "chinese_zodiac": "Chinese Zodiac",
@@ -27,17 +27,17 @@
     "friday": "Friday", "saturday": "Saturday", "sunday": "Sunday"
   },
   "scratch": {
-    "locked": "Available when the countdown ends",
-    "hint": "Shake your phone to reveal your gift!",
+    "locked": "Locked until the big day",
+    "hint": "Shake your phone to unwrap your gift!",
     "reveal": "Reveal",
     "permission_denied": "Permission denied — use the Reveal button"
   },
   "form": {
-    "name": "Name", "date": "Date of Birth", "message": "Message",
-    "photo": "Photo (optional)", "generate": "Generate Link",
-    "copy": "Copy Link", "save": "Save", "link_ready": "Your shareable link is ready!",
+    "name": "Their name", "date": "Date of birth", "message": "Your message",
+    "photo": "Photo (optional)", "generate": "Make the link",
+    "copy": "Copy link", "save": "Keep a copy on this device", "link_ready": "Link's ready. Act casual.",
     "photo_error": "Photo too large (max 2MB)", "copied": "Copied!"
   },
-  "saved": { "title": "Saved Birthdays", "empty": "No saved birthdays yet", "delete": "Delete", "open": "Open" },
+  "saved": { "title": "Saved on this device", "empty": "No saved birthdays yet", "delete": "Remove", "open": "Open" },
   "errors": { "invalid_token": "Invalid link — please check the URL" }
 }
