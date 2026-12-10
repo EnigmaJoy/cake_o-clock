@@ -1,9 +1,14 @@
+export type BonusExtra =
+  | { t: 'g'; g: string; s: string; u: string }
+  | { t: 'f'; f: string }
+
 export interface BirthdayPayload {
   name: string
   birthdate: string // YYYY-MM-DD
   message: string
   photo?: string    // base64 data URL (compressed)
   time?: string     // HH:MM (optional — countdown ends at this time)
+  x?: BonusExtra
 }
 
 export interface SavedBirthday {
