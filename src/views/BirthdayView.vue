@@ -8,6 +8,7 @@ import CountdownTimer from '@/components/CountdownTimer.vue'
 import BirthdayFacts from '@/components/BirthdayFacts.vue'
 import BirthdayAnimation from '@/components/BirthdayAnimation.vue'
 import ScratchCard from '@/components/ScratchCard.vue'
+import BonusCard from '@/components/BonusCard.vue'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 
 const props = defineProps<{ token: string }>()
@@ -95,6 +96,7 @@ function onCountdownOver() {
         <!-- Facts area -->
         <div class="area-facts">
           <BirthdayFacts :birthdate="payload.birthdate" />
+          <BonusCard :extra="payload.x" :unlocked="scratchUnlocked" />
         </div>
       </div>
     </template>
