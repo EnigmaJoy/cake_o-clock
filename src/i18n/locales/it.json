@@ -1,0 +1,13 @@
+{
+  "countdown": { "days": "Giorni", "hours": "Ore", "minutes": "Minuti", "seconds": "Secondi" },
+  "facts": { "title": "Fatti sul compleanno", "zodiac": "Segno zodiacale", "chinese_zodiac": "Zodiaco cinese", "birthstone": "Pietra portafortuna", "season": "Stagione", "days_alive": "Giorni vissuti", "birth_weekday": "Nato/a di" },
+  "signs": { "aries": "Ariete", "taurus": "Toro", "gemini": "Gemelli", "cancer": "Cancro", "leo": "Leone", "virgo": "Vergine", "libra": "Bilancia", "scorpio": "Scorpione", "sagittarius": "Sagittario", "capricorn": "Capricorno", "aquarius": "Acquario", "pisces": "Pesci" },
+  "animals": { "rat": "Ratto", "ox": "Bue", "tiger": "Tigre", "rabbit": "Coniglio", "dragon": "Drago", "snake": "Serpente", "horse": "Cavallo", "goat": "Capra", "monkey": "Scimmia", "rooster": "Gallo", "dog": "Cane", "pig": "Maiale" },
+  "stones": { "garnet": "Granato", "amethyst": "Ametista", "aquamarine": "Acquamarina", "diamond": "Diamante", "emerald": "Smeraldo", "pearl": "Perla", "ruby": "Rubino", "peridot": "Peridoto", "sapphire": "Zaffiro", "opal": "Opale", "topaz": "Topazio", "turquoise": "Turchese" },
+  "seasons": { "spring": "Primavera", "summer": "Estate", "autumn": "Autunno", "winter": "Inverno" },
+  "weekdays": { "monday": "Lunedi", "tuesday": "Martedi", "wednesday": "Mercoledi", "thursday": "Giovedi", "friday": "Venerdi", "saturday": "Sabato", "sunday": "Domenica" },
+  "scratch": { "locked": "Disponibile quando il countdown termina", "hint": "Agita il telefono per scoprire il tuo regalo!", "reveal": "Rivela", "permission_denied": "Permesso negato — usa il pulsante Rivela" },
+  "form": { "name": "Nome", "date": "Data di nascita", "message": "Messaggio", "photo": "Foto (opzionale)", "generate": "Genera link", "copy": "Copia link", "save": "Salva", "link_ready": "Il tuo link condivisibile e pronto!", "photo_error": "Foto troppo grande (max 2MB)", "copied": "Copiato!" },
+  "saved": { "title": "Compleanni salvati", "empty": "Nessun compleanno salvato", "delete": "Elimina", "open": "Apri" },
+  "errors": { "invalid_token": "Link non valido — controlla l'URL" }
+}

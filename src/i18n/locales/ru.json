@@ -1,0 +1,13 @@
+{
+  "countdown": { "days": "Дней", "hours": "Часов", "minutes": "Минут", "seconds": "Секунд" },
+  "facts": { "title": "Факты о дне рождения", "zodiac": "Знак зодиака", "chinese_zodiac": "Китайский зодиак", "birthstone": "Камень-талисман", "season": "Сезон", "days_alive": "Прожитых дней", "birth_weekday": "Родился/ась в" },
+  "signs": { "aries": "Овен", "taurus": "Телец", "gemini": "Близнецы", "cancer": "Рак", "leo": "Лев", "virgo": "Дева", "libra": "Весы", "scorpio": "Скорпион", "sagittarius": "Стрелец", "capricorn": "Козерог", "aquarius": "Водолей", "pisces": "Рыбы" },
+  "animals": { "rat": "Крыса", "ox": "Бык", "tiger": "Тигр", "rabbit": "Кролик", "dragon": "Дракон", "snake": "Змея", "horse": "Лошадь", "goat": "Коза", "monkey": "Обезьяна", "rooster": "Петух", "dog": "Собака", "pig": "Свинья" },
+  "stones": { "garnet": "Гранат", "amethyst": "Аметист", "aquamarine": "Аквамарин", "diamond": "Алмаз", "emerald": "Изумруд", "pearl": "Жемчуг", "ruby": "Рубин", "peridot": "Перидот", "sapphire": "Сапфир", "opal": "Опал", "topaz": "Топаз", "turquoise": "Бирюза" },
+  "seasons": { "spring": "Весна", "summer": "Лето", "autumn": "Осень", "winter": "Зима" },
+  "weekdays": { "monday": "Понедельник", "tuesday": "Вторник", "wednesday": "Среда", "thursday": "Четверг", "friday": "Пятница", "saturday": "Суббота", "sunday": "Воскресенье" },
+  "scratch": { "locked": "Доступно когда обратный отсчет завершится", "hint": "Встряхни телефон чтобы открыть подарок!", "reveal": "Открыть", "permission_denied": "Разрешение отклонено — используйте кнопку Открыть" },
+  "form": { "name": "Имя", "date": "Дата рождения", "message": "Сообщение", "photo": "Фото (необязательно)", "generate": "Создать ссылку", "copy": "Копировать ссылку", "save": "Сохранить", "link_ready": "Ваша ссылка для публикации готова!", "photo_error": "Фото слишком большое (макс 2 МБ)", "copied": "Скопировано!" },
+  "saved": { "title": "Сохранённые дни рождения", "empty": "Нет сохранённых дней рождения", "delete": "Удалить", "open": "Открыть" },
+  "errors": { "invalid_token": "Недействительная ссылка — проверьте URL" }
+}

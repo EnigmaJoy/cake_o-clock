@@ -1,0 +1,43 @@
+{
+  "countdown": { "days": "days", "hours": "hours", "minutes": "minutes", "seconds": "seconds" },
+  "facts": {
+    "title": "Birthday Facts",
+    "zodiac": "Zodiac Sign", "chinese_zodiac": "Chinese Zodiac",
+    "birthstone": "Birthstone", "season": "Season",
+    "days_alive": "Days Alive", "birth_weekday": "Born on a"
+  },
+  "signs": {
+    "aries": "Aries", "taurus": "Taurus", "gemini": "Gemini", "cancer": "Cancer",
+    "leo": "Leo", "virgo": "Virgo", "libra": "Libra", "scorpio": "Scorpio",
+    "sagittarius": "Sagittarius", "capricorn": "Capricorn", "aquarius": "Aquarius", "pisces": "Pisces"
+  },
+  "animals": {
+    "rat": "Rat", "ox": "Ox", "tiger": "Tiger", "rabbit": "Rabbit",
+    "dragon": "Dragon", "snake": "Snake", "horse": "Horse", "goat": "Goat",
+    "monkey": "Monkey", "rooster": "Rooster", "dog": "Dog", "pig": "Pig"
+  },
+  "stones": {
+    "garnet": "Garnet", "amethyst": "Amethyst", "aquamarine": "Aquamarine", "diamond": "Diamond",
+    "emerald": "Emerald", "pearl": "Pearl", "ruby": "Ruby", "peridot": "Peridot",
+    "sapphire": "Sapphire", "opal": "Opal", "topaz": "Topaz", "turquoise": "Turquoise"
+  },
+  "seasons": { "spring": "Spring", "summer": "Summer", "autumn": "Autumn", "winter": "Winter" },
+  "weekdays": {
+    "monday": "Monday", "tuesday": "Tuesday", "wednesday": "Wednesday", "thursday": "Thursday",
+    "friday": "Friday", "saturday": "Saturday", "sunday": "Sunday"
+  },
+  "scratch": {
+    "locked": "Locked until the big day",
+    "hint": "Shake your phone to unwrap your gift!",
+    "reveal": "Reveal",
+    "permission_denied": "Permission denied — use the Reveal button"
+  },
+  "form": {
+    "name": "Their name", "date": "Date of birth", "message": "Your message",
+    "photo": "Photo (optional)", "generate": "Make the link",
+    "copy": "Copy link", "save": "Keep a copy on this device", "link_ready": "Link's ready. Act casual.",
+    "photo_error": "Photo too large (max 2MB)", "copied": "Copied!"
+  },
+  "saved": { "title": "Saved on this device", "empty": "No saved birthdays yet", "delete": "Remove", "open": "Open" },
+  "errors": { "invalid_token": "Invalid link — please check the URL" }
+}

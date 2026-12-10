@@ -1,0 +1,13 @@
+{
+  "countdown": { "days": "Tage", "hours": "Stunden", "minutes": "Minuten", "seconds": "Sekunden" },
+  "facts": { "title": "Geburtstagsfakten", "zodiac": "Sternzeichen", "chinese_zodiac": "Chinesisches Tierzeichen", "birthstone": "Geburtsstein", "season": "Jahreszeit", "days_alive": "Gelebte Tage", "birth_weekday": "Geboren an einem" },
+  "signs": { "aries": "Widder", "taurus": "Stier", "gemini": "Zwillinge", "cancer": "Krebs", "leo": "Lowe", "virgo": "Jungfrau", "libra": "Waage", "scorpio": "Skorpion", "sagittarius": "Schutze", "capricorn": "Steinbock", "aquarius": "Wassermann", "pisces": "Fische" },
+  "animals": { "rat": "Ratte", "ox": "Ochse", "tiger": "Tiger", "rabbit": "Hase", "dragon": "Drache", "snake": "Schlange", "horse": "Pferd", "goat": "Ziege", "monkey": "Affe", "rooster": "Hahn", "dog": "Hund", "pig": "Schwein" },
+  "stones": { "garnet": "Granat", "amethyst": "Amethyst", "aquamarine": "Aquamarin", "diamond": "Diamant", "emerald": "Smaragd", "pearl": "Perle", "ruby": "Rubin", "peridot": "Peridot", "sapphire": "Saphir", "opal": "Opal", "topaz": "Topas", "turquoise": "Turkis" },
+  "seasons": { "spring": "Fruhling", "summer": "Sommer", "autumn": "Herbst", "winter": "Winter" },
+  "weekdays": { "monday": "Montag", "tuesday": "Dienstag", "wednesday": "Mittwoch", "thursday": "Donnerstag", "friday": "Freitag", "saturday": "Samstag", "sunday": "Sonntag" },
+  "scratch": { "locked": "Verfugbar wenn der Countdown endet", "hint": "Schuttele dein Telefon um dein Geschenk zu enthullen!", "reveal": "Enthullen", "permission_denied": "Berechtigung verweigert — nutze den Enthullen-Button" },
+  "form": { "name": "Name", "date": "Geburtsdatum", "message": "Nachricht", "photo": "Foto (optional)", "generate": "Link erstellen", "copy": "Link kopieren", "save": "Speichern", "link_ready": "Dein teilbarer Link ist bereit!", "photo_error": "Foto zu gros (max 2 MB)", "copied": "Kopiert!" },
+  "saved": { "title": "Gespeicherte Geburtstage", "empty": "Keine gespeicherten Geburtstage", "delete": "Loschen", "open": "Offnen" },
+  "errors": { "invalid_token": "Ungultiger Link — bitte URL prufen" }
+}
