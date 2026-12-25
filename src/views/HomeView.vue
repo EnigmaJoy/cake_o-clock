@@ -394,6 +394,7 @@ function selectDeco(key: string) {
         </div>
         <textarea
           id="input-message"
+          data-testid="input-message"
           v-model="message"
           class="input"
           maxlength="500"

@@ -7,7 +7,15 @@ import BirthdayView from '../BirthdayView.vue'
 import en from '@/i18n/locales/en.json'
 import { useTokenCodec } from '@/composables/useTokenCodec'
 
+// Stub CakeScene to avoid WebGL / three.js in tests
+const CakeSceneStub = {
+  template: '<div data-testid="cake-scene-stub" />',
+  setup() { return {} },
+  methods: { cut() {}, reset() {}, open() {}, set() {}, show() {}, offer() {}, look() {} },
+}
+
 const { encode } = useTokenCodec()
+// Use a past birthdate so the birthday has already passed and countdown won't be 'live'
 const validToken = encode({ name: 'Anna', birthdate: '2006-12-11', message: 'Happy!' })
 
 function makeWrapper(token: string) {
@@ -18,7 +26,10 @@ function makeWrapper(token: string) {
   })
   return mount(BirthdayView, {
     props: { token },
-    global: { plugins: [i18n, router, createPinia()] },
+    global: {
+      plugins: [i18n, router, createPinia()],
+      stubs: { CakeScene: CakeSceneStub },
+    },
   })
 }
 
@@ -29,14 +40,18 @@ describe('BirthdayView', () => {
     expect(w.text()).toContain('Anna')
   })
 
-  it('renders countdown timer', async () => {
-    const w = makeWrapper(validToken)
+  it('renders countdown timer for a future birthday', async () => {
+    // Use a far-future birthdate so countdown is active
+    const futureToken = encode({ name: 'Bob', birthdate: '2025-01-01', message: 'Hey!' })
+    const w = makeWrapper(futureToken)
     await flushPromises()
     expect(w.find('[data-testid="countdown-timer"]').exists()).toBe(true)
   })
 
   it('renders birthday facts', async () => {
-    const w = makeWrapper(validToken)
+    // BirthdayFacts shows in the waiting stage — use a future date
+    const futureToken = encode({ name: 'Bob', birthdate: '2025-01-01', message: 'Hey!' })
+    const w = makeWrapper(futureToken)
     await flushPromises()
     expect(w.find('[data-testid="birthday-facts"]').exists()).toBe(true)
   })
