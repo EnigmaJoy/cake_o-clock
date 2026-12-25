@@ -29,6 +29,8 @@ let cake: any = null
 
 onMounted(async () => {
   try {
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-ignore — no declaration file; plain JS module, typed as any
     const { createCakeScene } = await import('../cake-scene/cake-scene.js')
     cake = createCakeScene(host.value!, {
       sponge: props.sponge,

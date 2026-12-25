@@ -66,7 +66,9 @@ const subtitle = computed(() => step.value <= 1 ? t('form.sub') : '')
 
 const formattedNextBirthday = computed(() => {
   if (!birthdate.value) return ''
-  const [, month, day] = birthdate.value.split('-').map(Number)
+  const parts = birthdate.value.split('-').map(Number)
+  const month = parts[1] ?? 1
+  const day = parts[2] ?? 1
   const now = new Date()
   let year = now.getFullYear()
   const next = new Date(year, month - 1, day)
