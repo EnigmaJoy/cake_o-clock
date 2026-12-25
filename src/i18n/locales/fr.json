@@ -24,7 +24,7 @@
     "name": "Prénom", "date": "Date de naissance", "message": "Message", "photo": "Photo (facultative)", "generate": "Générer le lien", "copy": "Copier le lien", "save": "Enregistrer", "link_ready": "Votre lien à partager est prêt!", "photo_error": "Photo trop grande (max 2 Mo)", "copied": "Copié!",
     "step1": "Étape 1 sur 2",
     "heading": "Qui prend de l'âge ?",
-    "sub": "Remplis ça, obtiens un lien, fais bonne impression. Pas de compte, pas de serveur, pas d'excuse.",
+    "sub": "Remplis ça, obtiens un lien. Pas de compte, pas de serveur, pas d'excuse.",
     "name_placeholder": "ex. Marta",
     "msg_hint": "caché jusqu'à ce qu'ils secouent",
     "photo_add_title": "Ajouter une photo",

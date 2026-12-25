@@ -24,7 +24,7 @@
     "name": "Nome", "date": "Data di nascita", "message": "Messaggio", "photo": "Foto (opzionale)", "generate": "Genera link", "copy": "Copia link", "save": "Salva", "link_ready": "Il tuo link condivisibile è pronto!", "photo_error": "Foto troppo grande (max 2MB)", "copied": "Copiato!",
     "step1": "Passo 1 di 2",
     "heading": "Chi invecchia?",
-    "sub": "Compilalo, ottieni un link, sembri premuroso. Nessun account, nessun server, nessun alibi.",
+    "sub": "Compilalo, ottieni un link. Nessun account, nessun server, nessun alibi.",
     "name_placeholder": "es. Marta",
     "msg_hint": "nascosto finché non lo scuotono",
     "photo_add_title": "Aggiungi una foto",

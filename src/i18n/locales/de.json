@@ -24,7 +24,7 @@
     "name": "Name", "date": "Geburtsdatum", "message": "Nachricht", "photo": "Foto (optional)", "generate": "Link erstellen", "copy": "Link kopieren", "save": "Speichern", "link_ready": "Dein teilbarer Link ist bereit!", "photo_error": "Foto zu groß (max 2 MB)", "copied": "Kopiert!",
     "step1": "Schritt 1 von 2",
     "heading": "Wer wird älter?",
-    "sub": "Ausfüllen, Link holen, nett wirken. Kein Konto, kein Server, keine Ausreden.",
+    "sub": "Ausfüllen, Link holen. Kein Konto, kein Server, keine Ausreden.",
     "name_placeholder": "z.B. Marta",
     "msg_hint": "versteckt bis sie es schütteln",
     "photo_add_title": "Foto hinzufügen",

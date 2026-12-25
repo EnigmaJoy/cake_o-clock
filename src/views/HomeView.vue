@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 import { useTokenCodec } from '@/composables/useTokenCodec'
 import { useBirthdayStore } from '@/stores/birthdayStore'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
@@ -11,10 +12,11 @@ import type { BonusExtra, BirthdayPayload, Sponge, Glaze, Deco } from '@/types/b
 const { t } = useI18n()
 const { encode } = useTokenCodec()
 const store = useBirthdayStore()
+const route = useRoute()
 
 // ── State ────────────────────────────────────────────────────────────
 const step = ref(1)
-const name = ref('')
+const name = ref(typeof route.query.for === 'string' ? route.query.for : '')
 const birthdate = ref('')
 const birthtime = ref('')
 const sponge = ref<Sponge>('chocolate')
@@ -187,7 +189,22 @@ function selectDeco(key: string) {
 </script>
 
 <template>
-  <div class="pagina">
+  <div class="duo">
+    <!-- Left column: cake always visible -->
+    <div class="scena">
+      <CakeScene
+        ref="cakeRef"
+        :sponge="sponge"
+        :glaze="glaze"
+        :deco="deco"
+        :to="name"
+        :message="message"
+        :from="senderName"
+      />
+    </div>
+
+    <!-- Right column: scrollable form -->
+    <div class="lato home-lato">
     <!-- Header -->
     <header style="display:flex;align-items:center;justify-content:space-between;min-height:40px">
       <span style="font-family:var(--font-heading);font-size:22px;color:var(--color-title)">{{ t('app.name') }}</span>
@@ -199,19 +216,6 @@ function selectDeco(key: string) {
       <h1 ref="stepHeadingRef" tabindex="-1" style="outline:none">{{ heading }}</h1>
       <div v-if="subtitle" style="font-size:17px;color:var(--color-sub)">{{ subtitle }}</div>
     </div>
-
-    <!-- CakeScene — only on step 2, outside panel so it can bleed -->
-    <CakeScene
-      v-if="step === 2"
-      ref="cakeRef"
-      :sponge="sponge"
-      :glaze="glaze"
-      :deco="deco"
-      :to="name"
-      :message="message"
-      :from="senderName"
-      style="height:250px;margin:0 -16px"
-    />
 
     <!-- ── Step 1: Who? ─────────────────────────────────────────── -->
     <div v-if="step === 1" class="panel">
@@ -535,5 +539,12 @@ function selectDeco(key: string) {
 
     <!-- Saved birthdays below the wizard -->
     <SavedBirthdays v-if="step === 5 || step === 1" />
-  </div>
+    </div><!-- /.lato -->
+  </div><!-- /.duo -->
 </template>
+
+<style scoped>
+/* Prevent global .lato auto-centering — form should start at top */
+.home-lato > :first-child { margin-top: 0; }
+.home-lato > :last-child  { margin-bottom: 0; }
+</style>

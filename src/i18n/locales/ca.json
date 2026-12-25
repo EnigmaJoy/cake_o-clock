@@ -24,7 +24,7 @@
     "name": "Nom", "date": "Data de naixement", "message": "Missatge", "photo": "Foto (opcional)", "generate": "Generar enllaç", "copy": "Copiar enllaç", "save": "Desar", "link_ready": "El teu enllaç per compartir està llest!", "photo_error": "Foto massa gran (max 2MB)", "copied": "Copiat!",
     "step1": "Pas 1 de 2",
     "heading": "Qui envelleix?",
-    "sub": "Omple-ho, obtén un enllaç, sembleu atent. Sense compte, sense servidor, sense excuses.",
+    "sub": "Omple-ho, obtén un enllaç. Sense compte, sense servidor, sense excuses.",
     "name_placeholder": "p. ex. Marta",
     "msg_hint": "amagat fins que ho sacsegen",
     "photo_add_title": "Afegeix una foto",

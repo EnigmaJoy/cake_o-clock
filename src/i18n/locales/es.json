@@ -24,7 +24,7 @@
     "name": "Nombre", "date": "Fecha de nacimiento", "message": "Mensaje", "photo": "Foto (opcional)", "generate": "Generar enlace", "copy": "Copiar enlace", "save": "Guardar", "link_ready": "Tu enlace para compartir está listo!", "photo_error": "Foto demasiado grande (max 2MB)", "copied": "Copiado!",
     "step1": "Paso 1 de 2",
     "heading": "¿Quién cumple años?",
-    "sub": "Rellénalo, obtén un enlace, parece que te importa. Sin cuenta, sin servidor, sin excusas.",
+    "sub": "Rellénalo, obtén un enlace. Sin cuenta, sin servidor, sin excusas.",
     "name_placeholder": "p. ej. Marta",
     "msg_hint": "oculto hasta que lo agiten",
     "photo_add_title": "Añadir una foto",

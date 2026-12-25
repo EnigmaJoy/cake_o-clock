@@ -561,7 +561,7 @@ const flatFrom = computed(() => {
 
 @media (min-width: 880px) {
   .scena--card {
-    clip-path: inset(8px -12px 8px 32px round 36px);
+    clip-path: inset(8px -200px 8px 32px round 36px);
   }
 }
 

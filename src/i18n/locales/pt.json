@@ -24,7 +24,7 @@
     "name": "Nome", "date": "Data de nascimento", "message": "Mensagem", "photo": "Foto (opcional)", "generate": "Gerar link", "copy": "Copiar link", "save": "Guardar", "link_ready": "O seu link para partilhar está pronto!", "photo_error": "Foto muito grande (max 2MB)", "copied": "Copiado!",
     "step1": "Passo 1 de 2",
     "heading": "Quem está a envelhecer?",
-    "sub": "Preenche isto, obtém um link, parece que te importas. Sem conta, sem servidor, sem desculpas.",
+    "sub": "Preenche isto, obtém um link. Sem conta, sem servidor, sem desculpas.",
     "name_placeholder": "ex. Marta",
     "msg_hint": "escondido até sacudirem",
     "photo_add_title": "Adicionar uma foto",
