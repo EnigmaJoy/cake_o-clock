@@ -56,5 +56,13 @@
     "age_sub": "{age} ficam-te bem. Dizem."
   },
   "saved": { "title": "Aniversarios guardados", "empty": "Nenhum aniversario guardado", "delete": "Eliminar", "open": "Abrir" },
-  "errors": { "invalid_token": "Link invalido — verifique o URL" }
+  "errors": { "invalid_token": "Link invalido — verifique o URL" },
+  "bonus": {
+    "locked": "Há algo especial à tua espera…",
+    "game_kicker": "Um pequeno extra",
+    "game_body": "Um presente em {store}. As tuas noites já não são tuas.",
+    "game_button": "Obtém o teu jogo",
+    "fact_kicker": "Curiosidade, do remetente",
+    "fact_intro": "Sabias que...?"
+  }
 }

@@ -12,6 +12,13 @@ export function useTokenCodec() {
       .replace(/=/g, '')
   }
 
+  function isValidBirthdate(str: string): boolean {
+    const d = new Date(str)
+    if (isNaN(d.getTime())) return false
+    const [y, mo, day] = str.split('-').map(Number)
+    return d.getUTCFullYear() === y && d.getUTCMonth() + 1 === mo && d.getUTCDate() === day
+  }
+
   function decode(token: string): BirthdayPayload | null {
     try {
       const base64 = token.replace(/-/g, '+').replace(/_/g, '/')
@@ -20,6 +27,7 @@ export function useTokenCodec() {
       const json = new TextDecoder().decode(bytes)
       const payload = JSON.parse(json)
       if (!payload.name || !payload.birthdate || !payload.message) return null
+      if (!isValidBirthdate(payload.birthdate)) return null
       return payload as BirthdayPayload
     } catch {
       return null

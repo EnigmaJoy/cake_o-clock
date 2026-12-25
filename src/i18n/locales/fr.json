@@ -56,5 +56,13 @@
     "age_sub": "{age} ans te vont bien. Paraît-il."
   },
   "saved": { "title": "Anniversaires sauvegardes", "empty": "Aucun anniversaire sauvegarde", "delete": "Supprimer", "open": "Ouvrir" },
-  "errors": { "invalid_token": "Lien invalide — verifiez l'URL" }
+  "errors": { "invalid_token": "Lien invalide — verifiez l'URL" },
+  "bonus": {
+    "locked": "Quelque chose de spécial t'attend…",
+    "game_kicker": "Un petit plus",
+    "game_body": "Un cadeau sur {store}. Tes soirées ne t'appartiennent plus.",
+    "game_button": "Récupère ton jeu",
+    "fact_kicker": "Fun fact, de l'expéditeur",
+    "fact_intro": "Le saviez-vous ?"
+  }
 }

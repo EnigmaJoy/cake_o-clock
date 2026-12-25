@@ -15,6 +15,7 @@ const { onShake, requestPermissionAndStart, cleanup } = useDeviceShake()
 const revealed = ref(false)
 const permissionDenied = ref(false)
 const hasDeviceMotion = ref(typeof DeviceMotionEvent !== 'undefined')
+const motionEnabled = ref(false)
 const coverRef = ref<HTMLCanvasElement | null>(null)
 const coverOpacity = ref(1)
 let ro: ResizeObserver | null = null
@@ -54,6 +55,7 @@ function paintCover() {
 }
 
 function reveal() {
+  if (revealed.value) return
   revealed.value = true
   // Fade out cover
   const start = performance.now()
@@ -69,11 +71,24 @@ function reveal() {
 onShake(reveal)
 
 watch(() => props.unlocked, async (unlocked) => {
-  if (!unlocked) return
-  if (!hasDeviceMotion.value) return
-  const granted = await requestPermissionAndStart()
-  if (!granted) permissionDenied.value = true
+  if (!unlocked || !hasDeviceMotion.value || motionEnabled.value) return
+  // iOS requires requestPermission() to be called from a user gesture —
+  // skip here (a Vue watcher has no gesture context). The button handles it.
+  if (typeof (DeviceMotionEvent as any).requestPermission === 'function') return
+  // Android / desktop: no permission dialog needed, start immediately.
+  motionEnabled.value = await requestPermissionAndStart()
 })
+
+async function handleRevealClick() {
+  if (hasDeviceMotion.value && !motionEnabled.value) {
+    try {
+      const granted = await requestPermissionAndStart()
+      if (granted) { motionEnabled.value = true; return } // shake now active
+    } catch { /* iOS denied without dialog — fall through */ }
+    permissionDenied.value = true
+  }
+  reveal()
+}
 
 onMounted(() => {
   if (coverRef.value) {
@@ -85,7 +100,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   cleanup()
-  if (ro) ro.disconnect()
+  if (ro) { ro.disconnect(); ro = null }
 })
 </script>
 
@@ -148,7 +163,7 @@ onUnmounted(() => {
           <span class="scratch-card__bubble-title">{{ t('scratch.hint') }}</span>
           <p v-if="permissionDenied" class="scratch-card__bubble-sub">{{ t('scratch.permission_denied') }}</p>
           <p v-else class="scratch-card__bubble-sub">{{ t('scratch.mobile_hint') }}</p>
-          <button data-testid="btn-reveal" class="btn btn-primary" @click="reveal" style="min-height:46px;padding:0 26px;font-size:16px;margin-top:4px">
+          <button data-testid="btn-reveal" class="btn btn-primary" @click="handleRevealClick" style="min-height:46px;padding:0 26px;font-size:16px;margin-top:4px">
             {{ t('scratch.reveal') }}
           </button>
         </div>

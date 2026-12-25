@@ -56,5 +56,13 @@
     "age_sub": "{age}살이 잘 어울려요. 그렇다고들 해요."
   },
   "saved": { "title": "저장된 생일", "empty": "저장된 생일이 없습니다", "delete": "삭제", "open": "열기" },
-  "errors": { "invalid_token": "유효하지 않은 링크 — URL을 확인하세요" }
+  "errors": { "invalid_token": "유효하지 않은 링크 — URL을 확인하세요" },
+  "bonus": {
+    "locked": "특별한 것이 기다리고 있어요…",
+    "game_kicker": "작은 보너스",
+    "game_body": "{store}의 선물이에요. 이제 당신의 저녁은 당신 것이 아니에요.",
+    "game_button": "게임 받기",
+    "fact_kicker": "재미있는 사실, 보낸 사람으로부터",
+    "fact_intro": "알고 있었나요?"
+  }
 }

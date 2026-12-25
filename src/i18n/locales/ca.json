@@ -56,5 +56,13 @@
     "age_sub": "{age} et queden bé. Diuen."
   },
   "saved": { "title": "Aniversaris desats", "empty": "No hi ha aniversaris desats", "delete": "Eliminar", "open": "Obrir" },
-  "errors": { "invalid_token": "Enllac no valid — comprova l'URL" }
+  "errors": { "invalid_token": "Enllac no valid — comprova l'URL" },
+  "bonus": {
+    "locked": "Hi ha alguna cosa especial esperant-te…",
+    "game_kicker": "Un petit extra",
+    "game_body": "Un regal a {store}. Les teves nits ja no són teves.",
+    "game_button": "Aconsegueix el teu joc",
+    "fact_kicker": "Curiositat, del remitent",
+    "fact_intro": "Sabies que...?"
+  }
 }

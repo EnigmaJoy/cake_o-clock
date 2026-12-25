@@ -56,5 +56,13 @@
     "age_sub": "{age} te sientan bien. Dicen."
   },
   "saved": { "title": "Cumpleanos guardados", "empty": "No hay cumpleanos guardados", "delete": "Eliminar", "open": "Abrir" },
-  "errors": { "invalid_token": "Enlace no valido — comprueba la URL" }
+  "errors": { "invalid_token": "Enlace no valido — comprueba la URL" },
+  "bonus": {
+    "locked": "Algo especial te está esperando…",
+    "game_kicker": "Un pequeño extra",
+    "game_body": "Un regalo en {store}. Tus noches ya no son tuyas.",
+    "game_button": "Consigue tu juego",
+    "fact_kicker": "Un dato curioso, del remitente",
+    "fact_intro": "¿Sabías que...?"
+  }
 }

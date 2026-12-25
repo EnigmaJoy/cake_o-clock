@@ -79,5 +79,13 @@
     "age_sub": "{age} looks good on you. Allegedly."
   },
   "saved": { "title": "Saved on this device", "empty": "No saved birthdays yet", "delete": "Remove", "open": "Open" },
-  "errors": { "invalid_token": "Invalid link — please check the URL" }
+  "errors": { "invalid_token": "Invalid link — please check the URL" },
+  "bonus": {
+    "locked": "Something special is waiting…",
+    "game_kicker": "A little extra",
+    "game_body": "A gift on {store}. Your evenings are no longer your own.",
+    "game_button": "Claim your game",
+    "fact_kicker": "Fun fact, from the sender",
+    "fact_intro": "Did you know?"
+  }
 }

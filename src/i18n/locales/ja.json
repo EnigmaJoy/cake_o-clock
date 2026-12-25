@@ -56,5 +56,13 @@
     "age_sub": "{age} 歳、似合ってるよ。たぶん。"
   },
   "saved": { "title": "保存した誕生日", "empty": "まだ保存された誕生日はありません", "delete": "削除", "open": "開く" },
-  "errors": { "invalid_token": "無効なリンク — URLを確認してください" }
+  "errors": { "invalid_token": "無効なリンク — URLを確認してください" },
+  "bonus": {
+    "locked": "特別なものが待ってるよ…",
+    "game_kicker": "ちょっとしたおまけ",
+    "game_body": "{store} のプレゼント。あなたの夜はもうあなたのものじゃない。",
+    "game_button": "ゲームをゲット",
+    "fact_kicker": "豆知識、送り主から",
+    "fact_intro": "知ってた？"
+  }
 }

@@ -56,5 +56,13 @@
     "age_sub": "{age} steht dir gut. Angeblich."
   },
   "saved": { "title": "Gespeicherte Geburtstage", "empty": "Keine gespeicherten Geburtstage", "delete": "Loschen", "open": "Offnen" },
-  "errors": { "invalid_token": "Ungultiger Link — bitte URL prufen" }
+  "errors": { "invalid_token": "Ungultiger Link — bitte URL prufen" },
+  "bonus": {
+    "locked": "Etwas Besonderes wartet auf dich…",
+    "game_kicker": "Ein kleines Extra",
+    "game_body": "Ein Geschenk auf {store}. Deine Abende gehören dir nicht mehr.",
+    "game_button": "Hol dir dein Spiel",
+    "fact_kicker": "Fun Fact, vom Absender",
+    "fact_intro": "Wusstest du das?"
+  }
 }

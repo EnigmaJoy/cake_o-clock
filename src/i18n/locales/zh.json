@@ -56,5 +56,13 @@
     "age_sub": "{age} 岁很适合你。据说。"
   },
   "saved": { "title": "已保存的生日", "empty": "还没有保存的生日", "delete": "删除", "open": "打开" },
-  "errors": { "invalid_token": "无效链接 — 请检查 URL" }
+  "errors": { "invalid_token": "无效链接 — 请检查 URL" },
+  "bonus": {
+    "locked": "有特别的东西在等你…",
+    "game_kicker": "小惊喜",
+    "game_body": "在 {store} 上的礼物。你的夜晚不再属于你自己了。",
+    "game_button": "获取你的游戏",
+    "fact_kicker": "趣味事实，来自发送者",
+    "fact_intro": "你知道吗？"
+  }
 }

@@ -213,7 +213,7 @@ const linkShort = computed(() => {
             data-testid="btn-generate"
             type="submit"
             class="btn btn-primary"
-            :disabled="!isValid || undefined"
+            :disabled="!isValid"
             style="min-height:52px;font-size:17px;margin-top:4px"
           >
             {{ t('form.generate') }}

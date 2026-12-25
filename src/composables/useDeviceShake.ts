@@ -6,6 +6,7 @@ export function useDeviceShake() {
   const callbacks: Array<() => void> = []
   let lastTime = 0
   let count = 0
+  let started = false
 
   function _processMotion(magnitude: number, timestamp: number) {
     if (magnitude < THRESHOLD) return
@@ -37,11 +38,13 @@ export function useDeviceShake() {
   }
 
   async function requestPermissionAndStart(): Promise<boolean> {
+    if (started) return true
     if (typeof (DeviceMotionEvent as any).requestPermission === 'function') {
       const result = await (DeviceMotionEvent as any).requestPermission()
       if (result !== 'granted') return false
     }
     window.addEventListener('devicemotion', handleMotion)
+    started = true
     return true
   }
 

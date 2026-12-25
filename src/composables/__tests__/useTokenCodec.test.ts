@@ -36,4 +36,24 @@ describe('useTokenCodec', () => {
     const bad = btoa(JSON.stringify({ name: 'x' }))
     expect(decode(bad)).toBeNull()
   })
+
+  it('returns null for a non-existent date (Feb 30)', () => {
+    const bad = btoa(JSON.stringify({ name: 'x', birthdate: '2026-02-30', message: 'hi' }))
+    expect(decode(bad)).toBeNull()
+  })
+
+  it('returns null for a non-existent date (Apr 31)', () => {
+    const bad = btoa(JSON.stringify({ name: 'x', birthdate: '2026-04-31', message: 'hi' }))
+    expect(decode(bad)).toBeNull()
+  })
+
+  it('accepts Feb 29 in a leap year', () => {
+    const p = { name: 'x', birthdate: '2000-02-29', message: 'hi' }
+    expect(decode(encode(p))).toEqual(p)
+  })
+
+  it('returns null for Feb 29 in a non-leap year', () => {
+    const bad = btoa(JSON.stringify({ name: 'x', birthdate: '2026-02-29', message: 'hi' }))
+    expect(decode(bad)).toBeNull()
+  })
 })

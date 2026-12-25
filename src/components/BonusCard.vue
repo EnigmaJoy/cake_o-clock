@@ -1,10 +1,13 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
 import type { BonusExtra } from '@/types/birthday'
 
 defineProps<{
   extra: BonusExtra | undefined
   unlocked: boolean
 }>()
+
+const { t } = useI18n()
 </script>
 
 <template>
@@ -16,27 +19,27 @@ defineProps<{
         <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
       </svg>
-      <span class="bonus-locked-text">Something special is waiting…</span>
+      <span class="bonus-locked-text">{{ t('bonus.locked') }}</span>
     </div>
 
     <!-- Game revealed -->
     <div v-else-if="extra.t === 'g'" class="bonus-card bonus-card--game">
-      <span class="card-kicker" style="color:var(--color-accent-700)">A little extra</span>
+      <span class="card-kicker" style="color:var(--color-accent-700)">{{ t('bonus.game_kicker') }}</span>
       <span class="bonus-title">{{ extra.g }}</span>
-      <span class="bonus-body">A gift on {{ extra.s }}. Your evenings are no longer your own.</span>
+      <span class="bonus-body">{{ t('bonus.game_body', { store: extra.s }) }}</span>
       <a
         :href="extra.u"
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
         class="btn btn-primary"
         style="align-self:flex-start;min-height:44px;padding:0 20px;font-size:15px"
-      >Claim your game</a>
+      >{{ t('bonus.game_button') }}</a>
     </div>
 
     <!-- Fun fact revealed -->
     <div v-else-if="extra.t === 'f'" class="bonus-card bonus-card--fact">
-      <span class="card-kicker" style="color:var(--color-accent-2-700)">Fun fact, from the sender</span>
-      <span class="bonus-intro">Did you know?</span>
+      <span class="card-kicker" style="color:var(--color-accent-2-700)">{{ t('bonus.fact_kicker') }}</span>
+      <span class="bonus-intro">{{ t('bonus.fact_intro') }}</span>
       <span class="bonus-body">{{ extra.f }}</span>
     </div>
   </template>

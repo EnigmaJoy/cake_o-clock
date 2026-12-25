@@ -33,8 +33,10 @@ export function useCountdown(birthdate: string, time?: string) {
   const state = reactive<CountdownResult>(computeDiff(target))
 
   const timer = setInterval(() => {
+    if (state.isOver) { clearInterval(timer); return }
     const result = computeDiff(target)
     Object.assign(state, result)
+    if (state.isOver) clearInterval(timer)
   }, 1000)
 
   function cleanup() { clearInterval(timer) }

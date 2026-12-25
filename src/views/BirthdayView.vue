@@ -30,7 +30,7 @@ const age = computed(() => {
       (now.getMonth() === birth.getUTCMonth() && now.getDate() < birth.getUTCDate())) {
     a--
   }
-  return a + 1 // turning
+  return a
 })
 
 onMounted(() => {

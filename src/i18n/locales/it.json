@@ -56,5 +56,13 @@
     "age_sub": "{age} anni ti stanno bene. Dicono."
   },
   "saved": { "title": "Compleanni salvati", "empty": "Nessun compleanno salvato", "delete": "Elimina", "open": "Apri" },
-  "errors": { "invalid_token": "Link non valido — controlla l'URL" }
+  "errors": { "invalid_token": "Link non valido — controlla l'URL" },
+  "bonus": {
+    "locked": "C'è qualcosa di speciale che ti aspetta…",
+    "game_kicker": "Un piccolo extra",
+    "game_body": "Un regalo su {store}. Le tue serate non ti appartengono più.",
+    "game_button": "Vai al gioco",
+    "fact_kicker": "Una curiosità, da chi te l'ha mandato",
+    "fact_intro": "Lo sapevi?"
+  }
 }
