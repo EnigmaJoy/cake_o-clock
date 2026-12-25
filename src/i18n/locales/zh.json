@@ -35,7 +35,6 @@
     "step2": "第 2 步，共 2 步",
     "link_sub": "随便用什么方式发给 {name}。所有内容，包括照片，都在链接里，任何设备都能打开。",
     "chars": "个字符",
-    "no_server": "无服务器参与",
     "save_sub": "仅保存在此浏览器，以防聊天记录被埋没。",
     "edit": "编辑详情",
     "time_placeholder": "可选",
@@ -53,7 +52,8 @@
     "coming_in": "倒计时",
     "its_today": "就是今天",
     "happy_birthday": "{name}，生日快乐！",
-    "age_sub": "{age} 岁很适合你。据说。"
+    "age_sub": "{age} 岁很适合你。据说。",
+    "make_own": "为别人做一个 →"
   },
   "saved": { "title": "已保存的生日", "empty": "还没有保存的生日", "delete": "删除", "open": "打开" },
   "errors": { "invalid_token": "无效链接 — 请检查 URL" },

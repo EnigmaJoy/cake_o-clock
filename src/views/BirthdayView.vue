@@ -70,7 +70,7 @@ function onCountdownOver() {
             <h1 class="count-h1">{{ t('view.coming_in') }}</h1>
           </div>
           <div v-else class="count-heading">
-            <span class="tag tag-accent-2">{{ t('view.its_today') }}</span>
+<!--            <span class="tag tag-accent-2">{{ t('view.its_today') }}</span>-->
             <h1 class="count-h1 count-h1--birthday">{{ t('view.happy_birthday', { name: payload.name }) }}</h1>
             <p class="count-sub">{{ t('view.age_sub', { age: age }) }}</p>
           </div>
@@ -98,6 +98,10 @@ function onCountdownOver() {
           <BirthdayFacts :birthdate="payload.birthdate" />
           <BonusCard :extra="payload.x" :unlocked="scratchUnlocked" style="margin-top:24px" />
         </div>
+      </div>
+
+      <div class="birthday-footer">
+        <router-link to="/" class="make-own-chip">{{ t('view.make_own') }}</router-link>
       </div>
     </template>
   </div>
@@ -135,4 +139,22 @@ function onCountdownOver() {
 .count-h1 { margin: 0; font-size: clamp(28px, 5vw, 52px); }
 .count-h1--birthday { color: var(--color-accent-700); font-size: clamp(32px, 6vw, 74px); line-height: 1.02; }
 .count-sub { margin: 0; font-size: 17px; color: var(--color-neutral-700); }
+.birthday-footer {
+  display: flex;
+  justify-content: center;
+  padding: 0 22px 56px;
+}
+.make-own-chip {
+  font-size: 13px;
+  color: var(--color-neutral-700);
+  text-decoration: none;
+  border: 1px solid var(--color-divider);
+  border-radius: 999px;
+  padding: 7px 16px;
+  transition: background 0.15s, color 0.15s;
+}
+.make-own-chip:hover {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
 </style>

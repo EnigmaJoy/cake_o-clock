@@ -35,7 +35,6 @@
     "step2": "ステップ 2 / 2",
     "link_sub": "好きな方法で {name} に送ってね。写真も含めてすべてリンクの中に入っていて、どのデバイスでも開けます。",
     "chars": "文字",
-    "no_server": "サーバー不使用",
     "save_sub": "このブラウザにのみ保存。チャットが埋もれたときのために。",
     "edit": "詳細を編集",
     "time_placeholder": "任意",
@@ -53,7 +52,8 @@
     "coming_in": "あと",
     "its_today": "今日だよ",
     "happy_birthday": "{name}、誕生日おめでとう！",
-    "age_sub": "{age} 歳、似合ってるよ。たぶん。"
+    "age_sub": "{age} 歳、似合ってるよ。たぶん。",
+    "make_own": "誰かのために作ってみよう →"
   },
   "saved": { "title": "保存した誕生日", "empty": "まだ保存された誕生日はありません", "delete": "削除", "open": "開く" },
   "errors": { "invalid_token": "無効なリンク — URLを確認してください" },

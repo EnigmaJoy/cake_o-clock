@@ -37,14 +37,14 @@ export function setLocale(lang: string) {
 export const SUPPORTED_LOCALES = [
   { code: 'en', label: 'English' },
   { code: 'it', label: 'Italiano' },
-  { code: 'es', label: 'Espanol' },
-  { code: 'fr', label: 'Francais' },
+  { code: 'es', label: 'Español' },
+  { code: 'fr', label: 'Français' },
   { code: 'de', label: 'Deutsch' },
-  { code: 'pt', label: 'Portugues' },
+  { code: 'pt', label: 'Português' },
   { code: 'ar', label: 'العربية' },
   { code: 'zh', label: '中文' },
   { code: 'ja', label: '日本語' },
   { code: 'ko', label: '한국어' },
   { code: 'ru', label: 'Русский' },
-  { code: 'ca', label: 'Catala' },
+  { code: 'ca', label: 'Català' },
 ]

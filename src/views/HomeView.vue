@@ -252,7 +252,6 @@ const linkShort = computed(() => {
         </div>
         <div class="link-tags">
           <span class="tag tag-neutral">{{ tokenChars }} {{ t('form.chars') }}</span>
-          <span class="tag tag-accent-2">{{ t('form.no_server') }}</span>
         </div>
       </div>
 

@@ -58,7 +58,6 @@
     "step2": "Step 2 of 2",
     "link_sub": "Send it to {name} however you like. Everything, photo included, lives inside the link, so it works on any device.",
     "chars": "characters",
-    "no_server": "no server involved",
     "save_sub": "Saved in this browser only, for when the chat gets buried.",
     "edit": "Edit details",
     "time_placeholder": "optional",
@@ -76,7 +75,8 @@
     "coming_in": "Something's coming in",
     "its_today": "It's today",
     "happy_birthday": "Happy birthday, {name}!",
-    "age_sub": "{age} looks good on you. Allegedly."
+    "age_sub": "{age} looks good on you. Allegedly.",
+    "make_own": "Make one for someone →"
   },
   "saved": { "title": "Saved on this device", "empty": "No saved birthdays yet", "delete": "Remove", "open": "Open" },
   "errors": { "invalid_token": "Invalid link — please check the URL" },

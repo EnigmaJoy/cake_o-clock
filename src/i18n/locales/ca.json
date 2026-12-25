@@ -1,17 +1,17 @@
 {
   "app": { "name": "Cake o'clock" },
   "countdown": { "days": "Dies", "hours": "Hores", "minutes": "Minuts", "seconds": "Segons" },
-  "facts": { "title": "Fets de l'aniversari", "zodiac": "Signe del zodiac", "chinese_zodiac": "Zodiac xines", "birthstone": "Pedra natal", "season": "Estacio", "days_alive": "Dies viscuts", "birth_weekday": "Nascut/da un" },
-  "signs": { "aries": "Aries", "taurus": "Taure", "gemini": "Bessons", "cancer": "Cranc", "leo": "Lleo", "virgo": "Verge", "libra": "Balanca", "scorpio": "Escorpio", "sagittarius": "Sagitari", "capricorn": "Capricorn", "aquarius": "Aquari", "pisces": "Peixos" },
+  "facts": { "title": "Fets de l'aniversari", "zodiac": "Signe del zodíac", "chinese_zodiac": "Zodíac xinès", "birthstone": "Pedra natal", "season": "Estació", "days_alive": "Dies viscuts", "birth_weekday": "Nascut/da un" },
+  "signs": { "aries": "Àries", "taurus": "Taure", "gemini": "Bessons", "cancer": "Cranc", "leo": "Lleó", "virgo": "Verge", "libra": "Balança", "scorpio": "Escorpió", "sagittarius": "Sagitari", "capricorn": "Capricorn", "aquarius": "Aquari", "pisces": "Peixos" },
   "animals": { "rat": "Rata", "ox": "Bou", "tiger": "Tigre", "rabbit": "Conill", "dragon": "Drac", "snake": "Serp", "horse": "Cavall", "goat": "Cabra", "monkey": "Mico", "rooster": "Gall", "dog": "Gos", "pig": "Porc" },
-  "stones": { "garnet": "Granat", "amethyst": "Ametista", "aquamarine": "Aiguamarina", "diamond": "Diamant", "emerald": "Maragda", "pearl": "Perla", "ruby": "Robi", "peridot": "Peridot", "sapphire": "Safir", "opal": "Opal", "topaz": "Topazi", "turquoise": "Turquesa" },
+  "stones": { "garnet": "Granat", "amethyst": "Ametista", "aquamarine": "Aiguamarina", "diamond": "Diamant", "emerald": "Maragda", "pearl": "Perla", "ruby": "Robí", "peridot": "Peridot", "sapphire": "Safir", "opal": "Òpal", "topaz": "Topazi", "turquoise": "Turquesa" },
   "seasons": { "spring": "Primavera", "summer": "Estiu", "autumn": "Tardor", "winter": "Hivern" },
   "weekdays": { "monday": "Dilluns", "tuesday": "Dimarts", "wednesday": "Dimecres", "thursday": "Dijous", "friday": "Divendres", "saturday": "Dissabte", "sunday": "Diumenge" },
   "scratch": {
     "locked": "Disponible quan acabi el compte enrere",
-    "hint": "Agita el telefon per descobrir el teu regal!",
+    "hint": "Agita el telèfon per descobrir el teu regal!",
     "reveal": "Revelar",
-    "permission_denied": "Perms denegat — usa el boto Revelar",
+    "permission_denied": "Permís denegat — usa el botó Revelar",
     "title": "El teu regal",
     "status_locked": "Bloquejat",
     "status_ready": "Preparat",
@@ -21,7 +21,7 @@
     "revealed_caption": "Obert. Ves a menjar alguna cosa amb glacejat."
   },
   "form": {
-    "name": "Nom", "date": "Data de naixement", "message": "Missatge", "photo": "Foto (opcional)", "generate": "Generar enllaç", "copy": "Copiar enllaç", "save": "Desar", "link_ready": "El teu enllaç per compartir esta llest!", "photo_error": "Foto massa gran (max 2MB)", "copied": "Copiat!",
+    "name": "Nom", "date": "Data de naixement", "message": "Missatge", "photo": "Foto (opcional)", "generate": "Generar enllaç", "copy": "Copiar enllaç", "save": "Desar", "link_ready": "El teu enllaç per compartir està llest!", "photo_error": "Foto massa gran (max 2MB)", "copied": "Copiat!",
     "step1": "Pas 1 de 2",
     "heading": "Qui envelleix?",
     "sub": "Omple-ho, obtén un enllaç, sembleu atent. Sense compte, sense servidor, sense excuses.",
@@ -35,7 +35,6 @@
     "step2": "Pas 2 de 2",
     "link_sub": "Envia'l a {name} com vulguis. Tot, foto inclosa, viu dins l'enllaç i funciona a qualsevol dispositiu.",
     "chars": "caràcters",
-    "no_server": "sense servidor implicat",
     "save_sub": "Desat només en aquest navegador, per si el xat es perd.",
     "edit": "Edita els detalls",
     "time_placeholder": "opcional",
@@ -53,10 +52,11 @@
     "coming_in": "Alguna cosa s'acosta en",
     "its_today": "És avui",
     "happy_birthday": "Feliç aniversari, {name}!",
-    "age_sub": "{age} et queden bé. Diuen."
+    "age_sub": "{age} et queden bé. Diuen.",
+    "make_own": "Fes-ne un per a algú →"
   },
   "saved": { "title": "Aniversaris desats", "empty": "No hi ha aniversaris desats", "delete": "Eliminar", "open": "Obrir" },
-  "errors": { "invalid_token": "Enllac no valid — comprova l'URL" },
+  "errors": { "invalid_token": "Enllaç no vàlid — comprova l'URL" },
   "bonus": {
     "locked": "Hi ha alguna cosa especial esperant-te…",
     "game_kicker": "Un petit extra",

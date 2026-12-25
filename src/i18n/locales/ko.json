@@ -35,7 +35,6 @@
     "step2": "2단계 / 2단계",
     "link_sub": "원하는 방법으로 {name}에게 보내세요. 사진을 포함한 모든 것이 링크 안에 있어서 어떤 기기에서도 열려요.",
     "chars": "글자",
-    "no_server": "서버 없음",
     "save_sub": "이 브라우저에만 저장됩니다. 채팅이 묻혔을 때를 대비해서요.",
     "edit": "세부정보 수정",
     "time_placeholder": "선택 사항",
@@ -53,7 +52,8 @@
     "coming_in": "남은 시간",
     "its_today": "오늘이에요",
     "happy_birthday": "{name}, 생일 축하해요!",
-    "age_sub": "{age}살이 잘 어울려요. 그렇다고들 해요."
+    "age_sub": "{age}살이 잘 어울려요. 그렇다고들 해요.",
+    "make_own": "누군가를 위해 만들어보세요 →"
   },
   "saved": { "title": "저장된 생일", "empty": "저장된 생일이 없습니다", "delete": "삭제", "open": "열기" },
   "errors": { "invalid_token": "유효하지 않은 링크 — URL을 확인하세요" },

@@ -6,7 +6,7 @@
   "animals": { "rat": "Ratto", "ox": "Bue", "tiger": "Tigre", "rabbit": "Coniglio", "dragon": "Drago", "snake": "Serpente", "horse": "Cavallo", "goat": "Capra", "monkey": "Scimmia", "rooster": "Gallo", "dog": "Cane", "pig": "Maiale" },
   "stones": { "garnet": "Granato", "amethyst": "Ametista", "aquamarine": "Acquamarina", "diamond": "Diamante", "emerald": "Smeraldo", "pearl": "Perla", "ruby": "Rubino", "peridot": "Peridoto", "sapphire": "Zaffiro", "opal": "Opale", "topaz": "Topazio", "turquoise": "Turchese" },
   "seasons": { "spring": "Primavera", "summer": "Estate", "autumn": "Autunno", "winter": "Inverno" },
-  "weekdays": { "monday": "Lunedi", "tuesday": "Martedi", "wednesday": "Mercoledi", "thursday": "Giovedi", "friday": "Venerdi", "saturday": "Sabato", "sunday": "Domenica" },
+  "weekdays": { "monday": "Lunedì", "tuesday": "Martedì", "wednesday": "Mercoledì", "thursday": "Giovedì", "friday": "Venerdì", "saturday": "Sabato", "sunday": "Domenica" },
   "scratch": {
     "locked": "Disponibile quando il countdown termina",
     "hint": "Agita il telefono per scoprire il tuo regalo!",
@@ -21,7 +21,7 @@
     "revealed_caption": "Aperto. Vai a mangiare qualcosa con la glassa sopra."
   },
   "form": {
-    "name": "Nome", "date": "Data di nascita", "message": "Messaggio", "photo": "Foto (opzionale)", "generate": "Genera link", "copy": "Copia link", "save": "Salva", "link_ready": "Il tuo link condivisibile e pronto!", "photo_error": "Foto troppo grande (max 2MB)", "copied": "Copiato!",
+    "name": "Nome", "date": "Data di nascita", "message": "Messaggio", "photo": "Foto (opzionale)", "generate": "Genera link", "copy": "Copia link", "save": "Salva", "link_ready": "Il tuo link condivisibile è pronto!", "photo_error": "Foto troppo grande (max 2MB)", "copied": "Copiato!",
     "step1": "Passo 1 di 2",
     "heading": "Chi invecchia?",
     "sub": "Compilalo, ottieni un link, sembri premuroso. Nessun account, nessun server, nessun alibi.",
@@ -35,7 +35,6 @@
     "step2": "Passo 2 di 2",
     "link_sub": "Mandalo a {name} come preferisci. Tutto, foto inclusa, vive nel link e funziona su qualsiasi dispositivo.",
     "chars": "caratteri",
-    "no_server": "nessun server coinvolto",
     "save_sub": "Salvato solo in questo browser, per quando la chat si perde.",
     "edit": "Modifica i dettagli",
     "time_placeholder": "facoltativa",
@@ -53,7 +52,8 @@
     "coming_in": "Qualcosa sta arrivando tra",
     "its_today": "È oggi",
     "happy_birthday": "Buon compleanno, {name}!",
-    "age_sub": "{age} anni ti stanno bene. Dicono."
+    "age_sub": "{age} anni ti stanno bene. Dicono.",
+    "make_own": "Creane uno per qualcuno →"
   },
   "saved": { "title": "Compleanni salvati", "empty": "Nessun compleanno salvato", "delete": "Elimina", "open": "Apri" },
   "errors": { "invalid_token": "Link non valido — controlla l'URL" },

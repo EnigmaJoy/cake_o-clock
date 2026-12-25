@@ -79,13 +79,15 @@ watch(() => props.unlocked, async (unlocked) => {
   motionEnabled.value = await requestPermissionAndStart()
 })
 
-async function handleRevealClick() {
+function handleRevealClick() {
+  // On iOS, requestPermission() must come from a user gesture. Call it
+  // fire-and-forget so reveal() runs immediately — the browser still sees
+  // requestPermission() as gesture-triggered because it executes synchronously
+  // before the first internal await inside requestPermissionAndStart().
   if (hasDeviceMotion.value && !motionEnabled.value) {
-    try {
-      const granted = await requestPermissionAndStart()
-      if (granted) { motionEnabled.value = true; return } // shake now active
-    } catch { /* iOS denied without dialog — fall through */ }
-    permissionDenied.value = true
+    requestPermissionAndStart()
+      .then(granted => { motionEnabled.value = granted; if (!granted) permissionDenied.value = true })
+      .catch(() => {})
   }
   reveal()
 }
