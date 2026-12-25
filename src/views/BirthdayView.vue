@@ -146,7 +146,7 @@ function onCountdownOver() {
 }
 .make-own-chip {
   font-size: 13px;
-  color: var(--color-neutral-700);
+  color: var(--color-accent-700);
   text-decoration: none;
   border: 1px solid var(--color-divider);
   border-radius: 999px;

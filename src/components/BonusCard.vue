@@ -37,7 +37,7 @@ const { t } = useI18n()
     </div>
 
     <!-- Fun fact revealed -->
-    <div v-else-if="extra.t === 'f'" class="bonus-card bonus-card--fact">
+    <div v-else-if="extra.t === 'f'" class="bonus-card bonus-card--fact" style="margin-top: 8px">
       <span class="card-kicker" style="color:var(--color-accent-2-700)">{{ t('bonus.fact_kicker') }}</span>
       <span class="bonus-intro">{{ t('bonus.fact_intro') }}</span>
       <span class="bonus-body">{{ extra.f }}</span>

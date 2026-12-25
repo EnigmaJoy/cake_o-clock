@@ -12,12 +12,12 @@ const { facts } = useBirthdayFacts(props.birthdate)
     <h3>{{ t('facts.title') }}</h3>
     <div class="facts-grid">
       <div class="fact-card">
-        <span class="fact-kicker">{{ t('facts.zodiac') }}</span>
-        <span class="fact-value">{{ t(`signs.${facts.zodiacKey}`) }}</span>
+        <span class="fact-kicker">{{ t('facts.days_alive') }}</span>
+        <span class="fact-value">{{ facts.daysAlive.toLocaleString() }}</span>
       </div>
       <div class="fact-card">
-        <span class="fact-kicker">{{ t('facts.chinese_zodiac') }}</span>
-        <span class="fact-value">{{ t(`animals.${facts.chineseZodiacKey}`) }}</span>
+        <span class="fact-kicker">{{ t('facts.birth_weekday') }}</span>
+        <span class="fact-value">{{ t(`weekdays.${facts.weekdayKey}`) }}</span>
       </div>
       <div class="fact-card">
         <span class="fact-kicker">{{ t('facts.birthstone') }}</span>
@@ -28,12 +28,12 @@ const { facts } = useBirthdayFacts(props.birthdate)
         <span class="fact-value">{{ t(`seasons.${facts.seasonKey}`) }}</span>
       </div>
       <div class="fact-card fact-card--wide">
-        <span class="fact-kicker">{{ t('facts.days_alive') }}</span>
-        <span class="fact-value">{{ facts.daysAlive.toLocaleString() }}</span>
+        <span class="fact-kicker">{{ t('facts.zodiac') }}</span>
+        <span class="fact-value">{{ t(`signs.${facts.zodiacKey}`) }}</span>
       </div>
-      <div class="fact-card">
-        <span class="fact-kicker">{{ t('facts.birth_weekday') }}</span>
-        <span class="fact-value">{{ t(`weekdays.${facts.weekdayKey}`) }}</span>
+      <div class="fact-card fact-card--wide">
+        <span class="fact-kicker">{{ t('facts.chinese_zodiac') }}</span>
+        <span class="fact-value">{{ t(`animals.${facts.chineseZodiacKey}`) }}</span>
       </div>
     </div>
   </section>
