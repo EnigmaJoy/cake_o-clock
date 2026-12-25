@@ -1,57 +1,169 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 import { useTokenCodec } from '@/composables/useTokenCodec'
 import { useBirthdayStore } from '@/stores/birthdayStore'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 import SavedBirthdays from '@/components/SavedBirthdays.vue'
-import type { BonusExtra } from '@/types/birthday'
+import CakeScene from '@/components/CakeScene.vue'
+import type { BonusExtra, BirthdayPayload, Sponge, Glaze, Deco } from '@/types/birthday'
 
 const { t } = useI18n()
 const { encode } = useTokenCodec()
 const store = useBirthdayStore()
+const route = useRoute()
 
-const name = ref('')
+// ── State ────────────────────────────────────────────────────────────
+const step = ref(1)
+const name = ref(typeof route.query.for === 'string' ? route.query.for : '')
 const birthdate = ref('')
 const birthtime = ref('')
+const sponge = ref<Sponge>('chocolate')
+const glaze = ref<Glaze>('crema')
+const deco = ref<Deco>('fresas')
+const senderName = ref('')
 const message = ref('')
+const extraType = ref<'game' | 'fact' | 'none'>('none')
+const gameTitle = ref('')
+const gameLink = ref('')
+const factText = ref('')
 const generatedLink = ref('')
 const copied = ref(false)
-const saveLocal = ref(true)
-const bonusType = ref<'nothing' | 'game' | 'fact'>('nothing')
-const gameTitle = ref('')
-const gameStore = ref<'Steam' | 'Epic' | 'GOG' | 'Other'>('Steam')
-const gameLink = ref('')
-const funFact = ref('')
-const funFactCount = computed(() => funFact.value.length)
+const missDate = ref(false)
+const cakeRef = ref<InstanceType<typeof CakeScene> | null>(null)
+const stepHeadingRef = ref<HTMLHeadingElement | null>(null)
+const gameLinkError = ref(false)
 
-const isValid = computed(() =>
-  name.value.trim() !== '' && birthdate.value !== '' && message.value.trim() !== ''
+// ── Swatch data ──────────────────────────────────────────────────────
+const SPONGES = [
+  { key: 'chocolate', label: 'Chocolate', color: '#5a2e18', d: 'M0 10h34v3H0zM0 21h34v3H0z', ink: '#fff0d6' },
+  { key: 'vainilla',  label: 'Vainilla',  color: '#eec46f', d: 'M0 10h34v3H0zM0 21h34v3H0z', ink: '#fffaf1' },
+  { key: 'velvet',    label: 'Red velvet', color: '#9c2a27', d: 'M0 10h34v3H0zM0 21h34v3H0z', ink: '#fff0d6' },
+]
+const GLAZES = [
+  { key: 'crema',    label: 'Crema',    color: '#f6dab0' },
+  { key: 'naranja',  label: 'Naranja',  color: '#cd6630' },
+  { key: 'pistacho', label: 'Pistacho', color: '#99b06c' },
+  { key: 'fresa',    label: 'Fresa',    color: '#e58884' },
+]
+const DECOS = [
+  { key: 'perlas', label: 'Perlas', color: '#c08653',
+    d: 'M11 9a4 4 0 1 0 .01 0zM23 9a4 4 0 1 0 .01 0zM17 18a4 4 0 1 0 .01 0z', ink: '#fffaf1' },
+  { key: 'fresas', label: 'Fresas', color: '#f6dab0',
+    d: 'M17 28C11 25 8 19 9 14C10 11 24 11 25 14C26 19 23 25 17 28Z', ink: '#c8322a',
+    d2: 'M17 13L10 11L14 9L17 6L20 9L24 11Z', ink2: '#5d7a3a' },
+  { key: 'flores', label: 'Flores', color: '#c08653',
+    d: 'M17 5a5 5 0 1 0 .01 0zM25 11a5 5 0 1 0 .01 0zM22 19.500a5 5 0 1 0 .01 0zM12 19.500a5 5 0 1 0 .01 0zM9 11a5 5 0 1 0 .01 0z', ink: '#fffaf1',
+    d2: 'M17 13.500a4 4 0 1 0 .01 0z', ink2: '#e8943a' },
+]
+
+// ── Computed ─────────────────────────────────────────────────────────
+const today = computed(() => new Date().toISOString().slice(0, 10))
+
+const heading = computed(() =>
+  name.value.trim() ? `Un pastel para ${name.value.trim()}` : t('app.name')
 )
+const subtitle = computed(() => step.value <= 1 ? t('form.sub') : '')
 
-const msgCount = computed(() => message.value.length)
-const nameOr = computed(() => name.value.trim() || 'them')
+const formattedNextBirthday = computed(() => {
+  if (!birthdate.value) return ''
+  const parts = birthdate.value.split('-').map(Number)
+  const month = parts[1] ?? 1
+  const day = parts[2] ?? 1
+  const now = new Date()
+  let year = now.getFullYear()
+  const next = new Date(year, month - 1, day)
+  if (next <= now) next.setFullYear(year + 1)
+  const opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' }
+  let formatted = next.toLocaleDateString('es', opts)
+  if (birthtime.value) {
+    const [h, m] = birthtime.value.split(':')
+    formatted += ` a las ${h}:${m}`
+  }
+  return formatted
+})
 
-async function generate() {
+const dateNote = computed(() => {
+  if (!birthdate.value && missDate.value) return { text: t('form.date_note_missing'), error: true }
+  if (!birthdate.value) return { text: t('form.date_note_empty'), error: false }
+  return { text: t('form.date_note_set', { date: formattedNextBirthday.value }), error: false }
+})
+
+// ── Watchers ─────────────────────────────────────────────────────────
+watch(step, async (newStep) => {
+  window.scrollTo(0, 0)
+  if (newStep === 2) {
+    await nextTick()
+    cakeRef.value?.cut()
+  }
+  await nextTick()
+  stepHeadingRef.value?.focus()
+})
+
+// ── Helpers ───────────────────────────────────────────────────────────
+function isValidHttpsUrl(url: string): boolean {
+  return /^https:\/\/\S+$/i.test(url.trim())
+}
+
+function goTo(n: number) {
+  step.value = n
+}
+
+function goStep1() {
+  cakeRef.value?.reset()
+  step.value = 1
+  window.scrollTo(0, 0)
+}
+
+function goStep2FromStep3() {
+  cakeRef.value?.reset()
+  step.value = 2
+  window.scrollTo(0, 0)
+  nextTick(() => { cakeRef.value?.cut() })
+}
+
+function advanceFromStep1() {
+  if (!name.value.trim() || !birthdate.value) {
+    missDate.value = true
+    return
+  }
+  missDate.value = false
+  goTo(2)
+}
+
+function advanceFromStep4() {
+  if (extraType.value === 'game' && gameLink.value.trim() && !isValidHttpsUrl(gameLink.value)) {
+    gameLinkError.value = true
+    return
+  }
+  gameLinkError.value = false
+  generateLink()
+  goTo(5)
+}
+
+function generateLink() {
   const x: BonusExtra | undefined =
-    bonusType.value === 'game' && gameTitle.value.trim()
-      ? { t: 'g', g: gameTitle.value.trim(), s: gameStore.value, u: gameLink.value.trim() }
-      : bonusType.value === 'fact' && funFact.value.trim()
-      ? { t: 'f', f: funFact.value.trim() }
+    extraType.value === 'game' && gameTitle.value.trim() && isValidHttpsUrl(gameLink.value)
+      ? { t: 'g', g: gameTitle.value.trim(), s: '', u: gameLink.value.trim() }
+      : extraType.value === 'fact' && factText.value.trim()
+      ? { t: 'f', f: factText.value.trim() }
       : undefined
 
-  const payload = {
+  const payload: BirthdayPayload = {
     name: name.value.trim(),
     birthdate: birthdate.value,
     message: message.value.trim(),
+    from: senderName.value.trim() || undefined,
+    sponge: sponge.value,
+    glaze: glaze.value,
+    deco: deco.value,
     ...(birthtime.value ? { time: birthtime.value } : {}),
     ...(x ? { x } : {}),
   }
   const token = encode(payload)
   generatedLink.value = `${window.location.origin}${import.meta.env.BASE_URL}#/b/${token}`
-  if (saveLocal.value) {
-    store.add(`${name.value} — ${birthdate.value}`, token)
-  }
+  store.add(`${name.value.trim()} — ${birthdate.value}`, token)
 }
 
 async function copyLink() {
@@ -60,361 +172,379 @@ async function copyLink() {
   setTimeout(() => (copied.value = false), 2000)
 }
 
-function saveLink() {
-  const label = `${name.value} — ${birthdate.value}`
-  const token = generatedLink.value.split('#/b/')[1] ?? ''
-  store.add(label, token)
+function selectSponge(key: string) {
+  sponge.value = key as Sponge
+  cakeRef.value?.set({ sponge: key })
 }
 
-const tokenChars = computed(() =>
-  generatedLink.value ? generatedLink.value.split('#/b/')[1]?.length ?? 0 : 0
-)
+function selectGlaze(key: string) {
+  glaze.value = key as Glaze
+  cakeRef.value?.set({ glaze: key })
+}
 
-const linkShort = computed(() => {
-  const link = generatedLink.value
-  if (!link) return ''
-  return link.length > 42 ? link.slice(0, 36) + '…' + link.slice(-6) : link
-})
+function selectDeco(key: string) {
+  deco.value = key as Deco
+  cakeRef.value?.set({ deco: key })
+}
 </script>
 
 <template>
-  <div class="home-page">
-    <header class="home-header">
-      <span class="home-brand">{{ t('app.name') }}</span>
+  <div class="duo">
+    <!-- Left column: cake always visible -->
+    <div class="scena">
+      <CakeScene
+        ref="cakeRef"
+        :sponge="sponge"
+        :glaze="glaze"
+        :deco="deco"
+        :to="name"
+        :message="message"
+        :from="senderName"
+      />
+    </div>
+
+    <!-- Right column: scrollable form -->
+    <div class="lato home-lato">
+    <!-- Header -->
+    <header style="display:flex;align-items:center;justify-content:space-between;min-height:40px">
+      <span style="font-family:var(--font-heading);font-size:22px;color:var(--color-title)">{{ t('app.name') }}</span>
       <LanguageSwitcher />
     </header>
 
-    <!-- Create form -->
-    <div v-if="!generatedLink" class="home-create">
-      <div class="create-form">
-        <div class="form-heading">
-          <span class="tag tag-accent-2">{{ t('form.step1') }}</span>
-          <h1 class="form-h1">{{ t('form.heading') }}</h1>
-          <p class="form-sub">{{ t('form.sub') }}</p>
+    <!-- Page heading -->
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <h1 ref="stepHeadingRef" tabindex="-1" style="outline:none">{{ heading }}</h1>
+      <div v-if="subtitle" style="font-size:17px;color:var(--color-sub)">{{ subtitle }}</div>
+    </div>
+
+    <!-- ── Step 1: Who? ─────────────────────────────────────────── -->
+    <div v-if="step === 1" class="panel">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h2>{{ t('form.who') }}</h2>
+        <span class="step-indicator">{{ t('form.step_1_of_4') }}</span>
+      </div>
+
+      <div class="field">
+        <label for="input-name">{{ t('form.name_label') }}</label>
+        <input
+          id="input-name"
+          data-testid="input-name"
+          v-model="name"
+          type="text"
+          class="input"
+          maxlength="40"
+          style="height:48px"
+          @input="missDate = false"
+        />
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field">
+          <label for="input-date">{{ t('form.date_label') }}</label>
+          <input
+            id="input-date"
+            data-testid="input-date"
+            v-model="birthdate"
+            type="date"
+            class="input"
+            :max="today"
+            style="height:48px"
+            @change="missDate = false"
+          />
         </div>
+        <div class="field">
+          <label for="input-time">{{ t('form.time_label') }}</label>
+          <input
+            id="input-time"
+            data-testid="input-time"
+            v-model="birthtime"
+            type="time"
+            class="input"
+            style="height:48px"
+          />
+        </div>
+      </div>
 
-        <form class="form-fields" @submit.prevent="generate">
-          <div class="field">
-            <label>{{ t('form.name') }}</label>
-            <input
-              data-testid="input-name"
-              v-model="name"
-              type="text"
-              class="input"
-              :placeholder="t('form.name_placeholder')"
-              style="min-height:48px;font-size:16px"
-              required
-            />
-          </div>
+      <p
+        role="status"
+        style="min-height:44px;font-size:16px;padding:4px 0"
+        :style="{ color: dateNote.error ? '#b8322b' : 'var(--color-panel-text)' }"
+      >{{ dateNote.text }}</p>
 
-          <div class="field">
-            <label>{{ t('form.date') }}</label>
-            <div class="date-time-row">
-              <input
-                data-testid="input-date"
-                v-model="birthdate"
-                type="date"
-                class="input"
-                style="min-height:48px;font-size:16px"
-                required
-              />
-              <input
-                data-testid="input-time"
-                v-model="birthtime"
-                type="time"
-                class="input input--time"
-                style="min-height:48px;font-size:16px"
-                :placeholder="t('form.time_placeholder')"
-                :aria-label="t('form.time_placeholder')"
-              />
-            </div>
-            <span class="field-hint">{{ t('form.time_hint') }}</span>
-          </div>
+      <button
+        data-testid="btn-next"
+        type="button"
+        class="btn btn-primary btn-full"
+        :disabled="!name.trim() || !birthdate"
+        @click="advanceFromStep1"
+      >{{ t('form.next') }}</button>
+    </div>
 
-          <div class="field">
-            <label>{{ t('form.message') }}</label>
-            <textarea
-              data-testid="input-message"
-              v-model="message"
-              class="input"
-              maxlength="500"
-              style="min-height:128px;border-radius:28px;padding:14px 18px;font-size:16px;line-height:1.5"
-              required
-            />
-            <div class="msg-counter">{{ msgCount }}/500 · {{ t('form.msg_hint') }}</div>
-          </div>
+    <!-- ── Step 2: Decorate ─────────────────────────────────────── -->
+    <div v-else-if="step === 2" class="panel">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h2>{{ t('form.decorate') }}</h2>
+        <span class="step-indicator">{{ t('form.step_2_of_4') }}</span>
+      </div>
 
-          <!-- Bonus card section -->
-          <div class="field">
-            <label>{{ t('form.bonus_label') }}</label>
-            <div class="bonus-toggle-row">
-              <button
-                type="button"
-                class="btn bonus-pill"
-                :class="{ 'bonus-pill--active': bonusType === 'game' }"
-                @click="bonusType = bonusType === 'game' ? 'nothing' : 'game'"
-              >{{ t('form.bonus_game') }}</button>
-              <button
-                type="button"
-                class="btn bonus-pill"
-                :class="{ 'bonus-pill--active': bonusType === 'fact' }"
-                @click="bonusType = bonusType === 'fact' ? 'nothing' : 'fact'"
-              >{{ t('form.bonus_fact') }}</button>
-              <button
-                type="button"
-                class="btn bonus-pill"
-                :class="{ 'bonus-pill--active': bonusType === 'nothing' }"
-                @click="bonusType = 'nothing'"
-              >{{ t('form.bonus_nothing') }}</button>
-            </div>
-
-            <!-- Game panel -->
-            <div v-if="bonusType === 'game'" class="bonus-panel">
-              <input
-                v-model="gameTitle"
-                type="text"
-                class="input"
-                :placeholder="t('form.bonus_game_title')"
-                style="min-height:48px;font-size:16px"
-              />
-              <div class="store-row">
-                <button
-                  v-for="s in (['Steam','Epic','GOG','Other'] as const)"
-                  :key="s"
-                  type="button"
-                  class="btn store-pill"
-                  :class="{ 'store-pill--active': gameStore === s }"
-                  @click="gameStore = s"
-                >{{ s }}</button>
-              </div>
-              <input
-                v-model="gameLink"
-                type="url"
-                class="input"
-                :placeholder="t('form.bonus_game_link')"
-                style="min-height:48px;font-size:16px"
-              />
-            </div>
-
-            <!-- Fun fact panel -->
-            <div v-if="bonusType === 'fact'" class="bonus-panel">
-              <textarea
-                v-model="funFact"
-                class="input"
-                maxlength="200"
-                :placeholder="t('form.bonus_fact_placeholder')"
-                style="min-height:100px;border-radius:28px;padding:14px 18px;font-size:16px;line-height:1.5"
-              />
-              <div class="msg-counter">{{ t('form.bonus_fact_hint', { n: funFactCount }) }}</div>
-            </div>
-          </div>
-
+      <!-- Bizcocho -->
+      <fieldset style="border:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px">
+        <legend style="font-size:16px;font-weight:700;color:var(--color-text);padding:0;margin-bottom:2px">{{ t('form.sponge') }}</legend>
+        <div class="swatch-row">
           <button
-            data-testid="btn-generate"
-            type="submit"
-            class="btn btn-primary"
-            :disabled="!isValid"
-            style="min-height:52px;font-size:17px;margin-top:4px"
+            v-for="opt in SPONGES"
+            :key="opt.key"
+            type="button"
+            class="swatch-btn"
+            :aria-pressed="sponge === opt.key"
+            :style="{ fontWeight: sponge === opt.key ? 700 : 500 }"
+            @click="selectSponge(opt.key)"
           >
-            {{ t('form.generate') }}
+            <span
+              class="swatch-ring"
+              :data-selected="sponge === opt.key ? 'true' : 'false'"
+            >
+              <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" style="display:block;border-radius:50%">
+                <circle cx="17" cy="17" r="16.4" :fill="opt.color" stroke="#5c4a3a" stroke-width="1.2"/>
+                <path v-if="opt.d" :d="opt.d" :fill="opt.ink || 'none'"/>
+              </svg>
+            </span>
+            <span>{{ opt.label }}</span>
           </button>
-        </form>
+        </div>
+      </fieldset>
+
+      <!-- Glaseado -->
+      <fieldset style="border:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px">
+        <legend style="font-size:16px;font-weight:700;color:var(--color-text);padding:0;margin-bottom:2px">{{ t('form.glaze') }}</legend>
+        <div class="swatch-row">
+          <button
+            v-for="opt in GLAZES"
+            :key="opt.key"
+            type="button"
+            class="swatch-btn"
+            :aria-pressed="glaze === opt.key"
+            :style="{ fontWeight: glaze === opt.key ? 700 : 500 }"
+            @click="selectGlaze(opt.key)"
+          >
+            <span
+              class="swatch-ring"
+              :data-selected="glaze === opt.key ? 'true' : 'false'"
+            >
+              <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" style="display:block;border-radius:50%">
+                <circle cx="17" cy="17" r="16.4" :fill="opt.color" stroke="#5c4a3a" stroke-width="1.2"/>
+              </svg>
+            </span>
+            <span>{{ opt.label }}</span>
+          </button>
+        </div>
+      </fieldset>
+
+      <!-- Decoracion -->
+      <fieldset style="border:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px">
+        <legend style="font-size:16px;font-weight:700;color:var(--color-text);padding:0;margin-bottom:2px">{{ t('form.deco') }}</legend>
+        <div class="swatch-row">
+          <button
+            v-for="opt in DECOS"
+            :key="opt.key"
+            type="button"
+            class="swatch-btn"
+            :aria-pressed="deco === opt.key"
+            :style="{ fontWeight: deco === opt.key ? 700 : 500 }"
+            @click="selectDeco(opt.key)"
+          >
+            <span
+              class="swatch-ring"
+              :data-selected="deco === opt.key ? 'true' : 'false'"
+            >
+              <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" style="display:block;border-radius:50%">
+                <circle cx="17" cy="17" r="16.4" :fill="opt.color" stroke="#5c4a3a" stroke-width="1.2"/>
+                <path v-if="opt.d" :d="opt.d" :fill="(opt as any).ink || 'none'"/>
+                <path v-if="(opt as any).d2" :d="(opt as any).d2" :fill="(opt as any).ink2 || 'none'"/>
+              </svg>
+            </span>
+            <span>{{ opt.label }}</span>
+          </button>
+        </div>
+      </fieldset>
+
+      <div style="display:flex;gap:10px;margin-top:4px">
+        <button type="button" class="btn btn-secondary" style="flex:1" @click="goStep1">{{ t('form.back') }}</button>
+        <button type="button" class="btn btn-primary" style="flex:2" @click="goTo(3)">{{ t('form.next') }}</button>
       </div>
     </div>
 
-    <!-- Link generated -->
-    <div v-else class="home-link">
-      <div class="link-heading">
-        <span class="tag tag-accent-2">{{ t('form.step2') }}</span>
-        <h1 class="form-h1">{{ t('form.link_ready') }}</h1>
-        <p class="form-sub">{{ t('form.link_sub', { name: nameOr }) }}</p>
+    <!-- ── Step 3: Write card ────────────────────────────────────── -->
+    <div v-else-if="step === 3" class="panel">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h2>{{ t('form.write_card') }}</h2>
+        <span class="step-indicator">{{ t('form.step_3_of_4') }}</span>
       </div>
 
-      <div class="link-panel">
-        <div class="link-row">
-          <div class="link-display">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round;flex:none;color:var(--color-accent)">
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-            </svg>
-            <span class="link-text">{{ linkShort }}</span>
-          </div>
-          <button class="btn btn-primary" @click="copyLink" style="min-height:50px;padding:0 24px;font-size:16px;flex:1 0 auto">
-            <svg v-if="copied" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round">
-              <path d="M20 6 9 17l-5-5"></path>
-            </svg>
-            <svg v-else width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round">
-              <rect width="14" height="14" x="8" y="8" rx="2"></rect>
-              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-            </svg>
-            {{ copied ? t('form.copied') : t('form.copy') }}
-          </button>
-        </div>
-        <div class="link-tags">
-          <span class="tag tag-neutral">{{ tokenChars }} {{ t('form.chars') }}</span>
-        </div>
+      <div class="field">
+        <label for="input-sender">{{ t('form.sender_name') }}</label>
+        <input
+          id="input-sender"
+          v-model="senderName"
+          type="text"
+          class="input"
+          maxlength="40"
+          style="height:48px"
+        />
       </div>
 
-      <label class="save-toggle">
-        <span
-          class="toggle-track"
-          :class="{ 'toggle-track--on': saveLocal }"
-          @click="saveLocal = !saveLocal"
-        >
-          <span class="toggle-knob" :class="{ 'toggle-knob--on': saveLocal }" />
-        </span>
-        <span class="save-toggle-text">
-          <span class="save-toggle-title">{{ t('form.save') }}</span>
-          <span class="save-toggle-sub">{{ t('form.save_sub') }}</span>
-        </span>
-      </label>
+      <div class="field">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <label for="input-message" style="font-size:16px;font-weight:700;color:var(--color-text)">{{ t('form.message_label') }}</label>
+          <span style="font-size:14px;color:var(--color-panel-text)">{{ message.length }}/500</span>
+        </div>
+        <textarea
+          id="input-message"
+          data-testid="input-message"
+          v-model="message"
+          class="input"
+          maxlength="500"
+          rows="4"
+          style="height:108px"
+        />
+      </div>
 
-      <div class="link-actions">
-        <button class="btn btn-secondary" @click="generatedLink = ''" style="min-height:48px;padding:0 20px;font-size:15px">
-          {{ t('form.edit') }}
-        </button>
+      <div style="display:flex;gap:10px;margin-top:4px">
+        <button type="button" class="btn btn-secondary" style="flex:1" @click="goStep2FromStep3">{{ t('form.back') }}</button>
+        <button type="button" class="btn btn-primary" style="flex:2" @click="goTo(4)">{{ t('form.next') }}</button>
       </div>
     </div>
 
-    <SavedBirthdays />
-  </div>
+    <!-- ── Step 4: Bonus ─────────────────────────────────────────── -->
+    <div v-else-if="step === 4" class="panel">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h2>{{ t('form.bonus_step') }}</h2>
+        <span class="step-indicator">{{ t('form.step_4_of_4') }}</span>
+      </div>
+
+      <fieldset style="border:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px">
+        <legend style="font-size:16px;font-weight:700;color:var(--color-text);padding:0;margin-bottom:4px">{{ t('form.second_card') }}</legend>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <button
+            type="button"
+            :aria-pressed="extraType === 'game'"
+            style="background:#f5ead8;min-height:48px;border-radius:16px;padding:0 16px;font-size:16px;font-family:var(--font-body);cursor:pointer;text-align:left;width:100%"
+            :style="{ border: extraType === 'game' ? '3px solid #8c491a' : '3px solid #f5ead8' }"
+            @click="extraType = 'game'"
+          >{{ t('form.extra_game') }}</button>
+          <button
+            type="button"
+            :aria-pressed="extraType === 'fact'"
+            style="background:#f5ead8;min-height:48px;border-radius:16px;padding:0 16px;font-size:16px;font-family:var(--font-body);cursor:pointer;text-align:left;width:100%"
+            :style="{ border: extraType === 'fact' ? '3px solid #8c491a' : '3px solid #f5ead8' }"
+            @click="extraType = 'fact'"
+          >{{ t('form.extra_fact') }}</button>
+          <button
+            type="button"
+            :aria-pressed="extraType === 'none'"
+            style="background:#f5ead8;min-height:48px;border-radius:16px;padding:0 16px;font-size:16px;font-family:var(--font-body);cursor:pointer;text-align:left;width:100%"
+            :style="{ border: extraType === 'none' ? '3px solid #8c491a' : '3px solid #f5ead8' }"
+            @click="extraType = 'none'"
+          >{{ t('form.extra_none') }}</button>
+        </div>
+      </fieldset>
+
+      <!-- Fact textarea -->
+      <div v-if="extraType === 'fact'" class="field">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <label for="input-fact" style="font-size:16px;font-weight:700;color:var(--color-text)">{{ t('form.fact_label') }}</label>
+          <span style="font-size:14px;color:var(--color-panel-text)">{{ factText.length }}/200</span>
+        </div>
+        <textarea
+          id="input-fact"
+          v-model="factText"
+          class="input"
+          maxlength="200"
+          rows="3"
+          style="height:84px"
+        />
+      </div>
+
+      <!-- Game inputs -->
+      <template v-if="extraType === 'game'">
+        <div class="field">
+          <label for="input-game-title">{{ t('form.game_title') }}</label>
+          <input
+            id="input-game-title"
+            v-model="gameTitle"
+            type="text"
+            class="input"
+            maxlength="80"
+            style="height:48px"
+          />
+        </div>
+        <div class="field">
+          <label for="input-game-link">{{ t('form.game_link') }}</label>
+          <input
+            id="input-game-link"
+            v-model="gameLink"
+            type="text"
+            inputmode="url"
+            class="input"
+            maxlength="300"
+            style="height:48px"
+            :style="{ borderColor: gameLinkError ? '#b8322b' : '' }"
+            @input="gameLinkError = false"
+          />
+          <span v-if="gameLinkError" style="font-size:14px;color:#b8322b;padding-left:4px">El enlace debe empezar con https://</span>
+        </div>
+      </template>
+
+      <div style="display:flex;gap:10px;margin-top:4px">
+        <button type="button" class="btn btn-secondary" style="flex:1" @click="goTo(3)">{{ t('form.back') }}</button>
+        <button
+          data-testid="btn-generate"
+          type="button"
+          class="btn btn-primary"
+          style="flex:2"
+          @click="advanceFromStep4"
+        >{{ t('form.generate_link') }}</button>
+      </div>
+    </div>
+
+    <!-- ── Step 5: Link generated ────────────────────────────────── -->
+    <div v-else-if="step === 5" class="panel">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h2>{{ t('form.link_ready_title') }}</h2>
+      </div>
+
+      <p style="font-size:16px;color:var(--color-panel-text)">{{ t('form.link_send', { name: name.trim() }) }}</p>
+
+      <div
+        style="border:2px solid #8a7156;border-radius:16px;padding:10px 12px;user-select:all;overflow-wrap:anywhere;font-size:15px;font-family:ui-monospace,Menlo,monospace;color:var(--color-text);background:var(--color-panel)"
+      >{{ generatedLink }}</div>
+
+      <p style="font-size:14px;color:var(--color-panel-text)">{{ t('form.link_tagline') }}</p>
+
+      <p role="status" style="min-height:24px;font-size:15px;color:var(--color-accent);font-weight:600">
+        {{ copied ? t('form.link_copied') : '' }}
+      </p>
+
+      <div style="display:flex;gap:10px;margin-top:4px">
+        <button type="button" class="btn btn-secondary" style="flex:1" @click="goTo(4)">{{ t('form.back') }}</button>
+        <button
+          data-testid="btn-copy"
+          type="button"
+          class="btn btn-primary btn-full"
+          style="flex:2"
+          @click="copyLink"
+        >{{ t('form.copy_link') }}</button>
+      </div>
+    </div>
+
+    <!-- Saved birthdays below the wizard -->
+    <SavedBirthdays v-if="step === 5 || step === 1" />
+    </div><!-- /.lato -->
+  </div><!-- /.duo -->
 </template>
 
 <style scoped>
-.home-page {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-.home-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 22px;
-  border-bottom: 1px solid var(--color-divider);
-}
-.home-brand {
-  font-family: var(--font-heading);
-  font-size: 20px;
-}
-.home-create,
-.home-link {
-  padding: 10px 22px 48px;
-  max-width: 580px;
-}
-@media (min-width: 768px) {
-  .home-create, .home-link { padding: 44px 64px 72px; }
-}
-.create-form { display: flex; flex-direction: column; gap: 0; }
-.form-heading { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
-.form-h1 { margin: 0; font-size: clamp(28px, 5vw, 52px); }
-.form-sub { margin: 0; font-size: 16px; color: var(--color-neutral-700); }
-.form-fields { display: flex; flex-direction: column; gap: 22px; }
-.msg-counter { font-size: 12px; color: var(--color-neutral-700); margin-top: 6px; padding-left: 18px; }
-
-/* Photo dropzone */
-.photo-dropzone {
-  display: flex; align-items: center; gap: 14px;
-  padding: 16px 18px;
-  border: 1.5px dashed var(--color-neutral-500);
-  border-radius: 28px;
-  cursor: pointer;
-  background: var(--color-neutral-100);
-  transition: border-color 0.15s, background 0.15s;
-}
-.photo-dropzone:hover {
-  border-color: var(--color-accent);
-  background: var(--color-accent-100);
-}
-.photo-dropzone--error { border-color: var(--color-accent-600); }
-.photo-icon-wrap {
-  width: 46px; height: 46px; border-radius: 50%;
-  background: var(--color-accent-200); color: var(--color-accent-800);
-  display: grid; place-items: center; flex: none;
-}
-.photo-dropzone-text { display: flex; flex-direction: column; gap: 2px; }
-.photo-dropzone-title { font-weight: 600; font-size: 15px; }
-.photo-dropzone-sub { font-size: 13px; color: var(--color-neutral-700); }
-.photo-preview-row {
-  display: flex; align-items: center; gap: 14px;
-  padding: 12px 14px 12px 12px;
-  border-radius: 28px; background: var(--color-surface);
-}
-.photo-thumb {
-  width: 60px; height: 60px; border-radius: 50%; flex: none;
-  background: center / cover no-repeat;
-}
-.photo-preview-info { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
-.photo-preview-title { font-weight: 600; font-size: 15px; }
-.photo-preview-sub { font-size: 13px; color: var(--color-neutral-700); }
-.photo-error { font-size: 13px; color: var(--color-accent-700); padding-left: 4px; }
-
-/* Link generated */
-.link-heading { display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; }
-.link-panel {
-  background: var(--color-surface); border-radius: 34px; padding: 18px;
-  display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px;
-}
-.link-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.link-display {
-  flex: 1 1 220px; min-width: 0; min-height: 50px;
-  display: flex; align-items: center; gap: 10px; padding: 0 18px;
-  border-radius: 999px; background: var(--color-bg);
-  font-family: ui-monospace, Menlo, monospace; font-size: 13px;
-  white-space: nowrap; overflow: hidden;
-}
-.link-text { overflow: hidden; text-overflow: ellipsis; }
-.link-tags { display: flex; flex-wrap: wrap; gap: 8px; padding-left: 4px; }
-
-/* Save toggle */
-.save-toggle {
-  display: flex; align-items: center; gap: 14px;
-  cursor: pointer; margin-bottom: 20px;
-}
-.toggle-track {
-  width: 48px; height: 30px; border-radius: 999px;
-  background: var(--color-neutral-400); position: relative; flex: none;
-  transition: background 0.2s; cursor: pointer;
-}
-.toggle-track--on { background: var(--color-accent-2); }
-.toggle-knob {
-  position: absolute; top: 4px; left: 4px;
-  width: 22px; height: 22px; border-radius: 50%;
-  background: var(--color-neutral-100); box-shadow: var(--shadow-sm);
-  transition: left 0.2s;
-}
-.toggle-knob--on { left: 22px; }
-.save-toggle-text { display: flex; flex-direction: column; gap: 2px; }
-.save-toggle-title { font-weight: 600; font-size: 15px; }
-.save-toggle-sub { font-size: 13px; color: var(--color-neutral-700); }
-.link-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-
-.date-time-row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.date-time-row .input { flex: 1 1 140px; }
-.input--time { max-width: 140px; }
-.field-hint { font-size: 12px; color: var(--color-neutral-700); margin-top: 6px; padding-left: 18px; }
-
-/* Bonus card */
-.bonus-toggle-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.bonus-pill {
-  min-height: 44px; padding: 0 18px; font-size: 14px;
-  border: 1px solid var(--color-divider); border-radius: 999px;
-}
-.bonus-pill--active { background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent); }
-.bonus-panel {
-  display: flex; flex-direction: column; gap: 12px;
-  background: var(--color-surface); border-radius: 28px; padding: 18px;
-  margin-top: 4px;
-}
-.store-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.store-pill {
-  min-height: 36px; padding: 0 14px; font-size: 13px;
-  border: 1px solid var(--color-divider); border-radius: 999px;
-}
-.store-pill--active { background: var(--color-accent-2); color: var(--color-bg); border-color: var(--color-accent-2); }
+/* Prevent global .lato auto-centering — form should start at top */
+.home-lato > :first-child { margin-top: 0; }
+.home-lato > :last-child  { margin-bottom: 0; }
 </style>

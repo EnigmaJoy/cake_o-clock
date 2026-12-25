@@ -56,4 +56,19 @@ describe('useTokenCodec', () => {
     const bad = btoa(JSON.stringify({ name: 'x', birthdate: '2026-02-29', message: 'hi' }))
     expect(decode(bad)).toBeNull()
   })
+
+  it('round-trips new optional fields (from, sponge, glaze, deco)', () => {
+    const p = { ...payload, from: 'Ana', sponge: 'velvet' as const, glaze: 'pistacho' as const, deco: 'flores' as const }
+    expect(decode(encode(p))).toEqual(p)
+  })
+
+  it('old tokens without new fields still decode (backward compat)', () => {
+    // token encoded before sponge/glaze/deco/from were added — no those keys
+    const old = { name: 'Maria', birthdate: '1990-05-20', message: 'Feliz!' }
+    const token = encode(old)
+    const result = decode(token)
+    expect(result).toEqual(old)
+    expect(result?.sponge).toBeUndefined()
+    expect(result?.from).toBeUndefined()
+  })
 })

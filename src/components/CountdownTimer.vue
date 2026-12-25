@@ -25,7 +25,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div data-testid="countdown-timer" class="countdown-timer">
+  <div data-testid="countdown-timer" class="countdown-timer" role="timer" aria-live="off">
     <div class="unit days">
       <span class="number">{{ state.days }}</span>
       <span class="label">{{ t('countdown.days') }}</span>
@@ -50,31 +50,39 @@ onMounted(() => {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
-  max-width: 520px;
 }
 .unit {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 .number {
-  width: 100%;
-  aspect-ratio: 1;
+  width: 76px;
+  height: 76px;
   border-radius: 50%;
   display: grid;
   place-items: center;
   font-family: var(--font-heading);
-  font-size: clamp(28px, 10cqi, 56px);
+  font-size: 30px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-.unit.days .number    { background: var(--color-accent); color: var(--color-bg); }
-.unit.hours .number   { background: var(--color-accent-2); color: var(--color-bg); }
-.unit.minutes .number { background: var(--color-surface); color: var(--color-text); }
-.unit.seconds .number { background: var(--color-neutral-100); color: var(--color-accent-700); }
+.unit.days    .number { background: var(--color-cd-days);    color: #ffffff; }
+.unit.hours   .number { background: var(--color-cd-hours);   color: #ffffff; }
+.unit.minutes .number { background: var(--color-cd-minutes); color: #201e1d; }
+.unit.seconds .number { background: var(--color-cd-seconds); color: #7a3210; }
 .label {
-  font-size: 13px;
-  color: var(--color-neutral-700);
+  font-size: 15px;
+  font-weight: 600;
+  color: #5a3521;
+}
+
+@media (min-width: 880px) {
+  .number {
+    width: 96px;
+    height: 96px;
+    font-size: 38px;
+  }
 }
 </style>
