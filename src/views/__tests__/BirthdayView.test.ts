@@ -41,12 +41,6 @@ describe('BirthdayView', () => {
     expect(w.find('[data-testid="birthday-facts"]').exists()).toBe(true)
   })
 
-  it('renders scratch card', async () => {
-    const w = makeWrapper(validToken)
-    await flushPromises()
-    expect(w.find('[data-testid="scratch-card"]').exists()).toBe(true)
-  })
-
   it('shows error message for invalid token', async () => {
     const w = makeWrapper('invalid-token!!')
     await flushPromises()

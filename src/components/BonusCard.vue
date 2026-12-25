@@ -31,8 +31,7 @@ const { t } = useI18n()
         :href="extra.u"
         target="_blank"
         rel="noopener noreferrer"
-        class="btn btn-primary"
-        style="align-self:flex-start;min-height:44px;padding:0 20px;font-size:15px"
+        class="btn btn-primary btn-cta"
       >{{ t('bonus.game_button') }}</a>
     </div>
 
@@ -47,14 +46,14 @@ const { t } = useI18n()
 
 <style scoped>
 .bonus-card {
-  border-radius: 28px;
+  background: var(--color-panel);
+  border-radius: var(--radius-lg);
   padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 .bonus-card--locked {
-  background: var(--color-surface);
   flex-direction: row;
   align-items: center;
   gap: 12px;
@@ -64,16 +63,18 @@ const { t } = useI18n()
   font-size: 14px;
   color: var(--color-neutral-700);
 }
-.bonus-card--game { background: var(--color-accent-200); }
-.bonus-card--fact { background: var(--color-accent-2-200); }
+.bonus-card--game { background: var(--color-accent-200, #f7e6d8); }
+.bonus-card--fact { background: var(--color-accent-2-200, #e8edd9); }
 .bonus-title {
   font-family: var(--font-heading);
-  font-size: 25px;
+  font-size: 24px;
   line-height: 1.12;
+  color: var(--color-text);
 }
 .bonus-intro {
   font-family: var(--font-heading);
   font-size: 20px;
+  color: var(--color-text);
 }
 .bonus-body {
   font-size: 14px;

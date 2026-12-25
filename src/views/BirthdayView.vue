@@ -6,8 +6,6 @@ import { useTokenCodec } from '@/composables/useTokenCodec'
 import type { BirthdayPayload } from '@/types/birthday'
 import CountdownTimer from '@/components/CountdownTimer.vue'
 import BirthdayFacts from '@/components/BirthdayFacts.vue'
-import BirthdayAnimation from '@/components/BirthdayAnimation.vue'
-import ScratchCard from '@/components/ScratchCard.vue'
 import BonusCard from '@/components/BonusCard.vue'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 
@@ -81,16 +79,6 @@ function onCountdownOver() {
             @countdown-over="onCountdownOver"
           />
 
-          <BirthdayAnimation :name="payload.name" />
-        </div>
-
-        <!-- Scratch card area -->
-        <div class="area-card">
-          <ScratchCard
-            :message="payload.message"
-            :photo="payload.photo ?? null"
-            :unlocked="scratchUnlocked"
-          />
         </div>
 
         <!-- Facts area -->
@@ -120,20 +108,19 @@ function onCountdownOver() {
 .birthday-layout {
   padding: 22px 22px 48px;
   display: grid;
-  grid-template-areas: "count" "card" "facts";
+  grid-template-areas: "count" "facts";
   gap: 34px;
   align-items: start;
 }
 @media (min-width: 768px) {
   .birthday-layout {
     padding: 44px 64px 72px;
-    grid-template-columns: 1.1fr 1fr;
-    grid-template-areas: "count card" "facts card";
+    grid-template-columns: 1fr;
+    grid-template-areas: "count" "facts";
     gap: 44px 56px;
   }
 }
 .area-count { grid-area: count; display: flex; flex-direction: column; gap: 20px; }
-.area-card { grid-area: card; }
 .area-facts { grid-area: facts; }
 .count-heading { display: flex; flex-direction: column; gap: 10px; }
 .count-h1 { margin: 0; font-size: clamp(28px, 5vw, 52px); }
