@@ -238,7 +238,7 @@ function selectDeco(key: string) {
         />
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="date-time-row">
         <div class="field">
           <label for="input-date">{{ t('form.date_label') }}</label>
           <input
@@ -547,4 +547,16 @@ function selectDeco(key: string) {
 /* Prevent global .lato auto-centering — form should start at top */
 .home-lato > :first-child { margin-top: 0; }
 .home-lato > :last-child  { margin-bottom: 0; }
+
+/* Date + time row: side by side on wide screens, stacked on mobile */
+.date-time-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 480px) {
+  .date-time-row {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
