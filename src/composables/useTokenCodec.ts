@@ -1,3 +1,4 @@
+import { deflateSync, inflateSync } from 'fflate'
 import type { BirthdayPayload, Sponge, Glaze, Deco } from '@/types/birthday'
 
 // Enum index tables — order is permanent (backward compat)
@@ -10,18 +11,17 @@ const SP_DEFAULT = 0 // chocolate
 const GL_DEFAULT = 0 // crema
 const DC_DEFAULT = 1 // fresas
 
-function toB64(json: string): string {
-  const bytes = new TextEncoder().encode(json)
+// ── Base64url helpers ────────────────────────────────────────────────
+function bytesToB64(bytes: Uint8Array): string {
   let binary = ''
   bytes.forEach(b => (binary += String.fromCharCode(b)))
   return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '')
 }
 
-function fromB64(token: string): string {
-  const base64 = token.replace(/-/g, '+').replace(/_/g, '/')
+function b64ToBytes(b64: string): Uint8Array {
+  const base64 = b64.replace(/-/g, '+').replace(/_/g, '/')
   const binary = atob(base64)
-  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0))
-  return new TextDecoder().decode(bytes)
+  return Uint8Array.from(binary, c => c.charCodeAt(0))
 }
 
 function isValidBirthdate(str: string): boolean {
@@ -31,58 +31,91 @@ function isValidBirthdate(str: string): boolean {
   return d.getUTCFullYear() === y && d.getUTCMonth() + 1 === mo && d.getUTCDate() === day
 }
 
+// ── Build compact object from BirthdayPayload ────────────────────────
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function toCompact(payload: BirthdayPayload): Record<string, any> {
+  const spIdx = payload.sponge ? SPONGES.indexOf(payload.sponge) : SP_DEFAULT
+  const glIdx = payload.glaze  ? GLAZES.indexOf(payload.glaze)   : GL_DEFAULT
+  const dIdx  = payload.deco   ? DECOS.indexOf(payload.deco)     : DC_DEFAULT
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const c: Record<string, any> = {
+    n: payload.name,
+    b: payload.birthdate,
+    m: payload.message,
+  }
+  if (payload.from)         c.f  = payload.from
+  if (spIdx !== SP_DEFAULT) c.sp = spIdx
+  if (glIdx !== GL_DEFAULT) c.gl = glIdx
+  if (dIdx  !== DC_DEFAULT) c.d  = dIdx
+  if (payload.time)         c.ti = payload.time
+  if (payload.x)            c.x  = payload.x
+  return c
+}
+
+// ── Restore BirthdayPayload from compact object ───────────────────────
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function fromCompact(c: Record<string, any>): BirthdayPayload | null {
+  if (!c.n || !c.b || !c.m) return null
+  if (!isValidBirthdate(c.b)) return null
+
+  const payload: BirthdayPayload = {
+    name:      c.n,
+    birthdate: c.b,
+    message:   c.m,
+  }
+  if (c.f  != null) payload.from   = c.f
+  if (c.sp != null) payload.sponge = SPONGES[c.sp] ?? SPONGES[SP_DEFAULT]
+  if (c.gl != null) payload.glaze  = GLAZES[c.gl]  ?? GLAZES[GL_DEFAULT]
+  if (c.d  != null) payload.deco   = DECOS[c.d]    ?? DECOS[DC_DEFAULT]
+  if (c.ti)         payload.time   = c.ti
+  if (c.x)          payload.x      = c.x
+  return payload
+}
+
 export function useTokenCodec() {
-  // ── Encode (compact v2 format) ───────────────────────────────────────
+  // ── Encode ───────────────────────────────────────────────────────────
+  // Tries both v2 (compact JSON) and v3 (compressed compact JSON),
+  // returns whichever is shorter — short payloads stay v2, long ones get v3.
   function encode(payload: BirthdayPayload): string {
-    const spIdx = payload.sponge ? SPONGES.indexOf(payload.sponge) : SP_DEFAULT
-    const glIdx = payload.glaze  ? GLAZES.indexOf(payload.glaze)   : GL_DEFAULT
-    const dIdx  = payload.deco   ? DECOS.indexOf(payload.deco)     : DC_DEFAULT
+    const bytes = new TextEncoder().encode(JSON.stringify(toCompact(payload)))
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const c: Record<string, any> = {
-      n: payload.name,
-      b: payload.birthdate,
-      m: payload.message,
+    const v2 = '2.' + bytesToB64(bytes)
+
+    try {
+      const compressed = deflateSync(bytes, { level: 9 })
+      const v3 = '3.' + bytesToB64(compressed)
+      return v3.length < v2.length ? v3 : v2
+    } catch {
+      return v2
     }
-    if (payload.from)              c.f  = payload.from
-    if (spIdx !== SP_DEFAULT)      c.sp = spIdx
-    if (glIdx !== GL_DEFAULT)      c.gl = glIdx
-    if (dIdx  !== DC_DEFAULT)      c.d  = dIdx
-    if (payload.time)              c.ti = payload.time
-    if (payload.x)                 c.x  = payload.x
-
-    return '2.' + toB64(JSON.stringify(c))
   }
 
-  // ── Decode compact v2 ────────────────────────────────────────────────
-  function decodeV2(b64: string): BirthdayPayload | null {
+  // ── Decode v3: compressed compact JSON ───────────────────────────────
+  function decodeV3(b64: string): BirthdayPayload | null {
     try {
-      const c = JSON.parse(fromB64(b64))
-      if (!c.n || !c.b || !c.m) return null
-      if (!isValidBirthdate(c.b)) return null
-
-      const payload: BirthdayPayload = {
-        name:      c.n,
-        birthdate: c.b,
-        message:   c.m,
-      }
-      if (c.f  != null)                    payload.from    = c.f
-      if (c.sp != null)                    payload.sponge  = SPONGES[c.sp] ?? SPONGES[SP_DEFAULT]
-      if (c.gl != null)                    payload.glaze   = GLAZES[c.gl]  ?? GLAZES[GL_DEFAULT]
-      if (c.d  != null)                    payload.deco    = DECOS[c.d]    ?? DECOS[DC_DEFAULT]
-      if (c.ti)                            payload.time    = c.ti
-      if (c.x)                             payload.x       = c.x
-
-      return payload
+      const decompressed = inflateSync(b64ToBytes(b64))
+      const c = JSON.parse(new TextDecoder().decode(decompressed))
+      return fromCompact(c)
     } catch {
       return null
     }
   }
 
-  // ── Decode legacy v1 (plain base64url JSON) ──────────────────────────
+  // ── Decode v2: compact JSON ───────────────────────────────────────────
+  function decodeV2(b64: string): BirthdayPayload | null {
+    try {
+      const c = JSON.parse(new TextDecoder().decode(b64ToBytes(b64)))
+      return fromCompact(c)
+    } catch {
+      return null
+    }
+  }
+
+  // ── Decode v1: legacy plain base64url JSON ────────────────────────────
   function decodeV1(token: string): BirthdayPayload | null {
     try {
-      const payload = JSON.parse(fromB64(token))
+      const payload = JSON.parse(new TextDecoder().decode(b64ToBytes(token)))
       if (!payload.name || !payload.birthdate || !payload.message) return null
       if (!isValidBirthdate(payload.birthdate)) return null
       return payload as BirthdayPayload
@@ -92,6 +125,7 @@ export function useTokenCodec() {
   }
 
   function decode(token: string): BirthdayPayload | null {
+    if (token.startsWith('3.')) return decodeV3(token.slice(2))
     if (token.startsWith('2.')) return decodeV2(token.slice(2))
     return decodeV1(token)
   }
