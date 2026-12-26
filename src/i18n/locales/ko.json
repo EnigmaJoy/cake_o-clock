@@ -84,7 +84,7 @@
     "copy_link": "링크 복사"
   },
   "view": {
-    "coming_in": "남은 시간",
+    "coming_in": "{name}, 남은 시간",
     "its_today": "오늘이에요",
     "happy_birthday": "{name}, 생일 축하해요!",
     "age_sub": "{age}살이 잘 어울려요. 그렇다고들 해요.",

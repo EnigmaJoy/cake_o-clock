@@ -84,7 +84,7 @@
     "copy_link": "リンクをコピー"
   },
   "view": {
-    "coming_in": "あと",
+    "coming_in": "{name}、あと",
     "its_today": "今日だよ",
     "happy_birthday": "{name}、誕生日おめでとう！",
     "age_sub": "{age} 歳、似合ってるよ。たぶん。",

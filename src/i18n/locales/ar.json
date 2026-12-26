@@ -84,7 +84,7 @@
     "copy_link": "نسخ الرابط"
   },
   "view": {
-    "coming_in": "شيء قادم خلال",
+    "coming_in": "{name}، شيء قادم خلال",
     "its_today": "إنه اليوم",
     "happy_birthday": "عيد ميلاد سعيد، {name}!",
     "age_sub": "{age} تبدو رائعة عليك. كما يقولون.",

@@ -84,7 +84,7 @@
     "copy_link": "复制链接"
   },
   "view": {
-    "coming_in": "倒计时",
+    "coming_in": "{name}，倒计时",
     "its_today": "就是今天",
     "happy_birthday": "{name}，生日快乐！",
     "age_sub": "{age} 岁很适合你。据说。",

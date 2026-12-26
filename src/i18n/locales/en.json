@@ -107,7 +107,7 @@
     "copy_link": "Copy link"
   },
   "view": {
-    "coming_in": "Something's coming in",
+    "coming_in": "{name}, something's coming in",
     "its_today": "It's today",
     "happy_birthday": "Happy birthday, {name}!",
     "age_sub": "{age} looks good on you. Allegedly.",

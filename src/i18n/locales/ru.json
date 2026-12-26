@@ -84,7 +84,7 @@
     "copy_link": "Копировать ссылку"
   },
   "view": {
-    "coming_in": "Осталось",
+    "coming_in": "{name}, осталось",
     "its_today": "Это сегодня",
     "happy_birthday": "С днём рождения, {name}!",
     "age_sub": "{age} тебе идёт. Так говорят.",

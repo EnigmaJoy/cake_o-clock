@@ -85,7 +85,7 @@ const heading = computed(() => {
   const { name } = payload.value
   return cdState.isOver || stage.value !== 'waiting'
     ? t('view.happy_birthday', { name })
-    : `${t('view.coming_in')}, ${name}`
+    : t('view.coming_in', { name })
 })
 
 const subtitle = computed(() => {
@@ -535,6 +535,8 @@ const flatFrom = computed(() => {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid rgba(122, 50, 16, 0.18);
 }
 
 .page-brand {

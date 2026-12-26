@@ -84,7 +84,7 @@
     "copy_link": "Copiar enllaç"
   },
   "view": {
-    "coming_in": "Alguna cosa s'acosta en",
+    "coming_in": "{name}, alguna cosa s'acosta en",
     "its_today": "És avui",
     "happy_birthday": "Feliç aniversari, {name}!",
     "age_sub": "{age} et queden bé. Diuen.",

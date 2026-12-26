@@ -84,7 +84,7 @@
     "copy_link": "Copier le lien"
   },
   "view": {
-    "coming_in": "Quelque chose arrive dans",
+    "coming_in": "{name}, quelque chose arrive dans",
     "its_today": "C'est aujourd'hui",
     "happy_birthday": "Joyeux anniversaire, {name} !",
     "age_sub": "{age} ans te vont bien. Paraît-il.",

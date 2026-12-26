@@ -84,7 +84,7 @@
     "copy_link": "Copiar link"
   },
   "view": {
-    "coming_in": "Algo está a chegar em",
+    "coming_in": "{name}, algo está a chegar em",
     "its_today": "É hoje",
     "happy_birthday": "Feliz aniversário, {name}!",
     "age_sub": "{age} ficam-te bem. Dizem.",

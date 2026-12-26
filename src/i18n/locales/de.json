@@ -84,7 +84,7 @@
     "copy_link": "Link kopieren"
   },
   "view": {
-    "coming_in": "Es ist bald soweit",
+    "coming_in": "{name}, es ist bald soweit",
     "its_today": "Es ist heute",
     "happy_birthday": "Alles Gute zum Geburtstag, {name}!",
     "age_sub": "{age} steht dir gut. Angeblich.",
