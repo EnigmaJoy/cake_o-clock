@@ -62,7 +62,7 @@ const DECOS = [
 const today = computed(() => new Date().toISOString().slice(0, 10))
 
 const heading = computed(() =>
-  name.value.trim() ? `Un pastel para ${name.value.trim()}` : t('app.name')
+  name.value.trim() ? `Un pastel para ${name.value.trim()}` : ''
 )
 const subtitle = computed(() => step.value <= 1 ? t('form.sub') : '')
 
@@ -213,7 +213,7 @@ function selectDeco(key: string) {
 
     <!-- Page heading -->
     <div style="display:flex;flex-direction:column;gap:4px">
-      <h1 ref="stepHeadingRef" tabindex="-1" style="outline:none">{{ heading }}</h1>
+      <h1 v-if="heading" ref="stepHeadingRef" tabindex="-1" style="outline:none">{{ heading }}</h1>
       <div v-if="subtitle" style="font-size:17px;color:var(--color-sub)">{{ subtitle }}</div>
     </div>
 
@@ -551,12 +551,12 @@ function selectDeco(key: string) {
 /* Date + time row: side by side on wide screens, stacked on mobile */
 .date-time-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 @media (max-width: 480px) {
   .date-time-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>
