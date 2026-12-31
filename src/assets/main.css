@@ -295,28 +295,6 @@ textarea.input {
   gap: 10px;
 }
 
-/* Facts card */
-.fact-card {
-  background: var(--color-facts);
-  border-radius: 22px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-.fact-card-key {
-  font-size: 15px;
-  font-weight: 600;
-  color: #7a3d14;
-}
-.fact-card-value {
-  font-family: var(--font-heading);
-  font-size: 20px;
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-}
-
 /* =====================================================================
    WebGL fallback flat card
    ===================================================================== */
