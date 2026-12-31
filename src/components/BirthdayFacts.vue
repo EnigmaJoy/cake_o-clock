@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { useBirthdayFacts } from '@/composables/useBirthdayFacts'
+import FactCard from '@/components/FactCard.vue'
 
 const props = defineProps<{ birthdate: string }>()
 const { t } = useI18n()
@@ -11,30 +12,12 @@ const { facts } = useBirthdayFacts(props.birthdate)
   <section data-testid="birthday-facts" class="facts-section">
     <h2>{{ t('facts.title') }}</h2>
     <div class="dati">
-      <div class="fact-card">
-        <span class="fact-card-key">{{ t('facts.days_alive') }}</span>
-        <span class="fact-card-value">{{ facts.daysAlive.toLocaleString() }}</span>
-      </div>
-      <div class="fact-card">
-        <span class="fact-card-key">{{ t('facts.birth_weekday') }}</span>
-        <span class="fact-card-value">{{ t(`weekdays.${facts.weekdayKey}`) }}</span>
-      </div>
-      <div class="fact-card">
-        <span class="fact-card-key">{{ t('facts.birthstone') }}</span>
-        <span class="fact-card-value">{{ t(`stones.${facts.birthstoneKey}`) }}</span>
-      </div>
-      <div class="fact-card">
-        <span class="fact-card-key">{{ t('facts.season') }}</span>
-        <span class="fact-card-value">{{ t(`seasons.${facts.seasonKey}`) }}</span>
-      </div>
-      <div class="fact-card">
-        <span class="fact-card-key">{{ t('facts.zodiac') }}</span>
-        <span class="fact-card-value">{{ t(`signs.${facts.zodiacKey}`) }}</span>
-      </div>
-      <div class="fact-card">
-        <span class="fact-card-key">{{ t('facts.chinese_zodiac') }}</span>
-        <span class="fact-card-value">{{ t(`animals.${facts.chineseZodiacKey}`) }}</span>
-      </div>
+      <FactCard :label="t('facts.days_alive')" :value="facts.daysAlive.toLocaleString()" />
+      <FactCard :label="t('facts.birth_weekday')" :value="t(`weekdays.${facts.weekdayKey}`)" />
+      <FactCard :label="t('facts.birthstone')" :value="t(`stones.${facts.birthstoneKey}`)" />
+      <FactCard :label="t('facts.season')" :value="t(`seasons.${facts.seasonKey}`)" />
+      <FactCard :label="t('facts.zodiac')" :value="t(`signs.${facts.zodiacKey}`)" />
+      <FactCard :label="t('facts.chinese_zodiac')" :value="t(`animals.${facts.chineseZodiacKey}`)" />
     </div>
   </section>
 </template>
